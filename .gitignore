@@ -221,3 +221,38 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Frontend dependencies and generated output
+node_modules/
+.next/
+/out/
+.vercel/
+*.tsbuildinfo
+
+# Local environment variants (example files may be tracked)
+.env.*
+!.env.example
+!.env.*.example
+
+# Local datasets: preserve directory placeholders only
+/data/raw/*
+!/data/raw/.gitkeep
+/data/interim/*
+!/data/interim/.gitkeep
+/data/processed/*
+!/data/processed/.gitkeep
+
+# Generated experiments and model artifacts
+/artifacts/
+/runs/
+*.pt
+*.pth
+*.ckpt
+
+# Operating-system files
+.DS_Store
+Thumbs.db
+
+# Track frontend utilities despite the Python template lib/ rule
+!/frontend/src/lib/
+!/frontend/src/lib/**

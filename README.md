@@ -1,1 +1,80 @@
-# Grid-Accord
+# Grid Accord
+
+Coordinated energy sharing and EV charging for connected building complexes.
+
+Grid Accord will model how buildings can coordinate solar generation, battery
+storage and EV charging while respecting electrical capacity and vehicle departure
+requirements. The initial deliverable is a digital prototype with a simulation
+engine, API and dashboard.
+
+## Repository structure
+
+```text
+Grid-Accord/
+├── frontend/          # Planned Next.js / React dashboard
+│   ├── src/
+│   │   ├── app/       # Routes and layouts
+│   │   ├── components/ # Reusable UI components
+│   │   ├── lib/       # API client and frontend utilities
+│   │   └── types/     # Frontend data types
+│   ├── public/        # Static assets
+│   └── tests/         # Frontend checks
+├── backend/           # Planned FastAPI application
+│   ├── app/
+│   │   ├── api/v1/    # Versioned HTTP endpoints
+│   │   ├── core/      # Settings and application infrastructure
+│   │   ├── schemas/   # Request and response validation
+│   │   └── services/  # Use cases coordinating the engine
+│   └── tests/         # API and service tests
+├── engine/            # Framework-independent Python modelling code
+│   ├── src/grid_accord/
+│   │   ├── data/      # Loading, cleaning and feature preparation
+│   │   ├── forecasting/
+│   │   ├── optimization/
+│   │   ├── simulation/
+│   │   └── evaluation/
+│   └── tests/         # Model constraints and evaluation checks
+├── configs/scenarios/ # Reproducible scenario definitions
+├── data/              # Local datasets and shareable synthetic samples
+├── notebooks/         # Exploration and experiment notebooks
+├── scripts/           # Data and experiment entry points
+├── docs/              # Architecture and contributor guidance
+├── infra/             # Future container and deployment configuration
+└── submission/        # Written submission, video script and assets
+```
+
+## Status
+
+This commit establishes folders and documentation only. There is no runnable app,
+installed dependency set or implemented forecasting/scheduling model yet. Empty
+folders are tracked with `.gitkeep` files; remove a placeholder when adding files
+to its folder.
+
+## Implementation direction
+
+- Frontend: Next.js / React with TypeScript.
+- Backend: Python / FastAPI.
+- Engine: Python modules independent of the web framework.
+- Configuration: explicit scenario assumptions and dataset versions.
+
+The frontend calls the backend. Backend services invoke the engine; modelling
+logic should not be duplicated in API handlers or frontend components. See
+[architecture](docs/architecture.md), [contributing](CONTRIBUTING.md) and the
+[data policy](data/README.md).
+
+## First milestones
+
+1. Audit recent datasets and record measurement periods, licences and limitations.
+2. Define a three-building synthetic network and EV request schema.
+3. Implement a reproducible baseline and constraint-respecting scheduler.
+4. Add API endpoints and a dashboard around the working engine.
+5. Compare independent and coordinated operation under equal resources.
+
+The campus network is a simulated scenario, not a verified installation at
+Garching or a Max Planck institute. Measured data, estimates and simulated inputs
+must remain distinguishable.
+
+## Licence
+
+Application source code is covered by [MIT](LICENSE). External datasets and
+third-party assets retain their respective licences and attribution requirements.
