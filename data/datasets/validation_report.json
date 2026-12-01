@@ -1,0 +1,20 @@
+{
+  "kit_ev": {
+    "files": 3,
+    "rows_across_tables": 24529427,
+    "bytes": 422503261,
+    "validation": "passed"
+  },
+  "mpvbench": {
+    "files": 4,
+    "rows_across_tables": 561408,
+    "bytes": 7565226,
+    "validation": "passed"
+  },
+  "feederbw": {
+    "files": 202,
+    "rows_across_tables": 17545608,
+    "bytes": 1380713430,
+    "validation": "passed"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "source": "https://zenodo.org/records/17866847",
+  "files": [
+    {
+      "path": "charging.parquet",
+      "bytes": 1476,
+      "rows": 18,
+      "columns": [
+        "charging_uuid",
+        "date",
+        "car_brand",
+        "car_model",
+        "car_battery_size"
+      ],
+      "sha256": "6eb38551df9d4cd3f1ea4e46a5d0f871bda84f5e992d63b68d0508bdd2415e5b"
+    },
+    {
+      "path": "ev-charging_lf.parquet",
+      "bytes": 422470722,
+      "rows": 24474687,
+      "columns": [
+        "charging_uuid",
+        "timestamp_ns",
+        "u_l1_v",
+        "u_l2_v",
+        "u_l3_v",
+        "i_l1_a",
+        "i_l2_a",
+        "i_l3_a",
+        "p_l1_w",
+        "p_l2_w",
+        "p_l3_w",
+        "q_l1_var",
+        "q_l2_var",
+        "q_l3_var",
+        "s_l1_va",
+        "s_l2_va",
+        "s_l3_va",
+        "phi_l1_degree",
+        "phi_l2_degree",
+        "phi_l3_degree",
+        "soc_percent",
+        "setpoint_a"
+      ],
+      "sha256": "6156dc885ffd3066d5e2229c51dd49a5ceadf4e9c3c2c25adf0168d6583b2df1"
+    },
+    {
+      "path": "temperature.parquet",
+      "bytes": 31063,
+      "rows": 54722,
+      "columns": [
+        "time",
+        "temperature_celsius"
+      ],
+      "sha256": "7f3b606aa7ef2a236f7103746636b88327025511456066aaf50379c22db1990f"
+    }
+  ],
+  "licence": "CC-BY-4.0",
+  "measurement_period": [
+    "2025-10-28",
+    "2025-12-02"
+  ],
+  "transformation": "Original source Parquet files, byte-for-byte with verified upstream MD5.",
+  "excluded": {
+    "ev-charging_hf.parquet": "22.4 GB high-frequency waveform data excluded by project-ready scope.",
+    "csv_duplicates": "Equivalent CSV representations omitted."
+  }
+}

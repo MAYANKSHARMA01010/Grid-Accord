@@ -256,3 +256,6 @@ Thumbs.db
 # Track frontend utilities despite the Python template lib/ rule
 !/frontend/src/lib/
 !/frontend/src/lib/**
+
+# Interrupted dataset downloads and conversions
+/data/datasets/**/*.part

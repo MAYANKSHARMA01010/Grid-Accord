@@ -35,7 +35,7 @@ Grid-Accord/
 │   │   └── evaluation/
 │   └── tests/         # Model constraints and evaluation checks
 ├── configs/scenarios/ # Reproducible scenario definitions
-├── data/              # Local datasets and shareable synthetic samples
+├── data/              # Versioned Parquet datasets via Git LFS and local working data
 ├── notebooks/         # Exploration and experiment notebooks
 ├── scripts/           # Data and experiment entry points
 ├── docs/              # Architecture and contributor guidance
@@ -45,10 +45,14 @@ Grid-Accord/
 
 ## Status
 
-This commit establishes folders and documentation only. There is no runnable app,
-installed dependency set or implemented forecasting/scheduling model yet. Empty
-folders are tracked with `.gitkeep` files; remove a placeholder when adding files
-to its folder.
+The application directories are scaffolded; frontend, backend and scheduling
+models are not implemented yet. Project-ready external Parquet measurements and
+reproducible preparation/validation scripts are available under `data/datasets`
+and `scripts/data`. Install Git LFS and run `git lfs pull` to fetch binary data.
+See the [dataset guide](data/datasets/README.md) for exact scope and licences.
+
+Empty directories are tracked with `.gitkeep` files; remove a placeholder when
+adding files to its directory.
 
 ## Implementation direction
 

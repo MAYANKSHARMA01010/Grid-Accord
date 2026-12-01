@@ -1,0 +1,91 @@
+{
+  "source": "https://github.com/KIT-IAI/MPVBench",
+  "files": [
+    {
+      "path": "p_watt_15min.parquet",
+      "bytes": 1280831,
+      "rows": 70176,
+      "columns": [
+        "time",
+        "1a",
+        "1b",
+        "2a",
+        "2b",
+        "1c"
+      ],
+      "sha256": "3ce5ea63b34e67dc095d899b0c3fb6e55809c10fa789203fd0db566ae9b23828"
+    },
+    {
+      "path": "p_watt_5min.parquet",
+      "bytes": 2568329,
+      "rows": 210528,
+      "columns": [
+        "time",
+        "1a",
+        "1b",
+        "2a",
+        "2b",
+        "1c"
+      ],
+      "sha256": "66ec5d5fcf69118f3bd322d55691aa1815c93462747b4145e01c449e02b5167b"
+    },
+    {
+      "path": "t_celsius_15min.parquet",
+      "bytes": 1181625,
+      "rows": 70176,
+      "columns": [
+        "time",
+        "1a",
+        "1b",
+        "2a",
+        "2b",
+        "1c"
+      ],
+      "sha256": "3d68c48eabae4d1b4bd6e082906e20e09c440c20478ff0e71d0038f7b6e34458"
+    },
+    {
+      "path": "t_celsius_5min.parquet",
+      "bytes": 2534441,
+      "rows": 210528,
+      "columns": [
+        "time",
+        "1a",
+        "1b",
+        "2a",
+        "2b",
+        "1c"
+      ],
+      "sha256": "a83de08264ce52341ff68a812ae69eb255c2286df83a68036d02e7c73bf0c076"
+    }
+  ],
+  "source_commit": "d5afef5abe7cbb9cb598cf6dede2097ad4f11794",
+  "measurement_period": [
+    "2024-01-01",
+    "2025-12-31"
+  ],
+  "licence": "Upstream BSD-2-Clause; original licence and dataset documentation included.",
+  "transformation": "Lossless CSV to Zstandard Parquet; no resampling or timestamp relabelling.",
+  "source_files": [
+    {
+      "name": "p_watt_15min.csv",
+      "sha256": "7d25e1ca6115f9e4cc53527afef5ab8428b438d2ecb96a868d8757e1c3b170e6",
+      "rows": 70176
+    },
+    {
+      "name": "p_watt_5min.csv",
+      "sha256": "1e8bde2d812474768ee8c97034a0b42347e6e721d4aadade4151f71b858a1ada",
+      "rows": 210528
+    },
+    {
+      "name": "t_celsius_15min.csv",
+      "sha256": "f30cecddea9aa292e25ffea69e3e0f8d1ed682dd8f412602deeeeb5f28ab5870",
+      "rows": 70176
+    },
+    {
+      "name": "t_celsius_5min.csv",
+      "sha256": "47df7291e95a468756884d06e3ed243805412aed23bf76836864b4c293e3ec13",
+      "rows": 210528
+    }
+  ],
+  "note": "Five small PV systems; not campus rooftop measurements."
+}

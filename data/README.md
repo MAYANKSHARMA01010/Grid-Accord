@@ -7,12 +7,13 @@
 | `processed/` | Model-ready generated datasets | Contents ignored |
 | `sample/` | Small, explicitly synthetic fixtures | Tracked after review |
 
-No datasets have been bundled in this scaffold. Keep credentials and identifiable
+Project-ready Parquet datasets are tracked under `datasets/` with Git LFS; see
+[datasets/README.md](datasets/README.md) for exact scope and provenance. Keep credentials and identifiable
 user records out of Git. Record source URL, version, measurement dates, licence,
 checksum and preprocessing steps when adding a data pipeline. Dataset publication
 and measurement dates are different fields.
 
-Recent candidate sources identified during planning:
+Sources for the project-ready edition (see manifests for pinned versions):
 
 - FeederBW v1.1: https://zenodo.org/records/19550073 (2023-2025 measurements;
   feeder-level data, not individual campus-building meters).
