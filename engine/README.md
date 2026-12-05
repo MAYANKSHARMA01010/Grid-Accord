@@ -14,3 +14,11 @@ and ending energy. Identify hindsight-based schedules separately from forecasts.
 
 Package metadata and dependencies will be introduced with the first executable
 engine implementation.
+
+## Implemented prototypes
+
+The independent baseline and shared-network heuristics are runnable simulations.
+A perfect-information mixed-integer scheduler now provides an optimisation
+benchmark. See [the solver guide](../docs/optimisation.md) for commands, synthetic
+stress scenarios and limitations. This does not yet implement forecasting or an
+operational control service.

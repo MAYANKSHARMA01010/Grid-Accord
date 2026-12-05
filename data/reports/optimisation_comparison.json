@@ -1,0 +1,1318 @@
+{
+  "reference": {
+    "scenario": {
+      "name": "shared-network-synthetic-comparison",
+      "data_kind": "synthetic assumptions, not a measured campus",
+      "interval_hours": 0.25,
+      "intervals": 32,
+      "grid_limit_kw": 60,
+      "buildings": [
+        {
+          "id": "A",
+          "import_budget_kw": 20,
+          "base_load_kw": 8,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "B",
+          "import_budget_kw": 20,
+          "base_load_kw": 12,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "C",
+          "import_budget_kw": 20,
+          "base_load_kw": 6,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "vehicles": [
+        {
+          "id": "EV1",
+          "building": "A",
+          "arrival_slot": 0,
+          "departure_slot": 16,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV2",
+          "building": "A",
+          "arrival_slot": 0,
+          "departure_slot": 24,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV3",
+          "building": "B",
+          "arrival_slot": 0,
+          "departure_slot": 12,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV4",
+          "building": "B",
+          "arrival_slot": 4,
+          "departure_slot": 28,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV5",
+          "building": "C",
+          "arrival_slot": 0,
+          "departure_slot": 20,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV6",
+          "building": "C",
+          "arrival_slot": 8,
+          "departure_slot": 32,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        }
+      ],
+      "grid_export_limit_kw": 30,
+      "battery": {
+        "building": "B",
+        "capacity_kwh": 25,
+        "initial_kwh": 5,
+        "reserve_kwh": 5,
+        "power_kw": 8,
+        "efficiency": 0.95
+      }
+    },
+    "results": {
+      "independent": {
+        "policy": "fixed-budget first-come heuristic",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 6,
+        "grid_import_kwh": 249.55999999999997,
+        "grid_export_kwh": 0.0,
+        "curtailed_kwh": 0.0,
+        "peak_import_kw": 60,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          }
+        ]
+      },
+      "coordinated_heuristic": {
+        "policy": "coordinated earliest-departure heuristic",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 6,
+        "grid_import_kwh": 249.55999999999997,
+        "grid_export_kwh": 0.0,
+        "curtailed_kwh": 0.0,
+        "peak_import_kw": 60,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          }
+        ]
+      },
+      "optimiser": {
+        "policy": "perfect-information MILP: minimum total unmet energy, then grid imports",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 6,
+        "unmet_kwh": 9.999995143061824e-08,
+        "grid_import_kwh": 247.99999988888894,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 23.99999990000005,
+            "unmet_kwh": 9.999995143061824e-08
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.000000000000007,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          }
+        ]
+      },
+      "terminal_energy_comparable": true
+    }
+  },
+  "early_departure": {
+    "scenario": {
+      "name": "shared-network-synthetic-comparison",
+      "data_kind": "synthetic assumptions, not a measured campus",
+      "interval_hours": 0.25,
+      "intervals": 32,
+      "grid_limit_kw": 60,
+      "buildings": [
+        {
+          "id": "A",
+          "import_budget_kw": 20,
+          "base_load_kw": 8,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "B",
+          "import_budget_kw": 20,
+          "base_load_kw": 12,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "C",
+          "import_budget_kw": 20,
+          "base_load_kw": 6,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "vehicles": [
+        {
+          "id": "EV1",
+          "building": "A",
+          "arrival_slot": 0,
+          "departure_slot": 16,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV2",
+          "building": "A",
+          "arrival_slot": 0,
+          "departure_slot": 24,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV3",
+          "building": "B",
+          "arrival_slot": 0,
+          "departure_slot": 8,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV4",
+          "building": "B",
+          "arrival_slot": 4,
+          "departure_slot": 28,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV5",
+          "building": "C",
+          "arrival_slot": 0,
+          "departure_slot": 20,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV6",
+          "building": "C",
+          "arrival_slot": 8,
+          "departure_slot": 32,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        }
+      ],
+      "grid_export_limit_kw": 30,
+      "battery": {
+        "building": "B",
+        "capacity_kwh": 25,
+        "initial_kwh": 5,
+        "reserve_kwh": 5,
+        "power_kw": 8,
+        "efficiency": 0.95
+      }
+    },
+    "results": {
+      "independent": {
+        "policy": "fixed-budget first-come heuristic",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 5,
+        "grid_import_kwh": 244.89333333333332,
+        "grid_export_kwh": 0.0,
+        "curtailed_kwh": 0.0,
+        "peak_import_kw": 55,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 19.8,
+            "unmet_kwh": 4.199999999999999
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          }
+        ]
+      },
+      "coordinated_heuristic": {
+        "policy": "coordinated earliest-departure heuristic",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 5,
+        "grid_import_kwh": 244.89333333333332,
+        "grid_export_kwh": 0.0,
+        "curtailed_kwh": 0.0,
+        "peak_import_kw": 60,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 19.8,
+            "unmet_kwh": 4.199999999999999
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          }
+        ]
+      },
+      "optimiser": {
+        "policy": "perfect-information MILP: minimum total unmet energy, then grid imports",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 5,
+        "unmet_kwh": 4.2000000999999365,
+        "grid_import_kwh": 243.3333332222223,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.000000000000004,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 19.8,
+            "unmet_kwh": 4.199999999999999
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.000000000000004,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 23.999999900000066,
+            "unmet_kwh": 9.999993366704985e-08
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 23.999999999999996,
+            "unmet_kwh": 3.552713678800501e-15
+          }
+        ]
+      },
+      "terminal_energy_comparable": true
+    }
+  },
+  "low_solar": {
+    "scenario": {
+      "name": "shared-network-synthetic-comparison",
+      "data_kind": "synthetic assumptions, not a measured campus",
+      "interval_hours": 0.25,
+      "intervals": 32,
+      "grid_limit_kw": 60,
+      "buildings": [
+        {
+          "id": "A",
+          "import_budget_kw": 20,
+          "base_load_kw": 8,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "B",
+          "import_budget_kw": 20,
+          "base_load_kw": 12,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            12.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        {
+          "id": "C",
+          "import_budget_kw": 20,
+          "base_load_kw": 6,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      ],
+      "vehicles": [
+        {
+          "id": "EV1",
+          "building": "A",
+          "arrival_slot": 0,
+          "departure_slot": 16,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV2",
+          "building": "A",
+          "arrival_slot": 0,
+          "departure_slot": 24,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV3",
+          "building": "B",
+          "arrival_slot": 0,
+          "departure_slot": 12,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV4",
+          "building": "B",
+          "arrival_slot": 4,
+          "departure_slot": 28,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV5",
+          "building": "C",
+          "arrival_slot": 0,
+          "departure_slot": 20,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV6",
+          "building": "C",
+          "arrival_slot": 8,
+          "departure_slot": 32,
+          "requested_battery_kwh": 24,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        }
+      ],
+      "grid_export_limit_kw": 30,
+      "battery": {
+        "building": "B",
+        "capacity_kwh": 25,
+        "initial_kwh": 5,
+        "reserve_kwh": 5,
+        "power_kw": 8,
+        "efficiency": 0.95
+      }
+    },
+    "results": {
+      "independent": {
+        "policy": "fixed-budget first-come heuristic",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 6,
+        "grid_import_kwh": 344.0,
+        "grid_export_kwh": 0.0,
+        "curtailed_kwh": 0.0,
+        "peak_import_kw": 60.0,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          }
+        ]
+      },
+      "coordinated_heuristic": {
+        "policy": "coordinated earliest-departure heuristic",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 6,
+        "grid_import_kwh": 344.0,
+        "grid_export_kwh": 0.0,
+        "curtailed_kwh": 0.0,
+        "peak_import_kw": 60.0,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          }
+        ]
+      },
+      "optimiser": {
+        "policy": "perfect-information MILP: minimum total unmet energy, then grid imports",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 6,
+        "unmet_kwh": 9.999994787790456e-08,
+        "grid_import_kwh": 343.99999988888896,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 23.999999900000052,
+            "unmet_kwh": 9.999994787790456e-08
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 24.000000000000004,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 24.0,
+            "unmet_kwh": 0
+          }
+        ]
+      },
+      "terminal_energy_comparable": true
+    }
+  },
+  "high_energy_requests": {
+    "scenario": {
+      "name": "shared-network-synthetic-comparison",
+      "data_kind": "synthetic assumptions, not a measured campus",
+      "interval_hours": 0.25,
+      "intervals": 32,
+      "grid_limit_kw": 60,
+      "buildings": [
+        {
+          "id": "A",
+          "import_budget_kw": 20,
+          "base_load_kw": 8,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "B",
+          "import_budget_kw": 20,
+          "base_load_kw": 12,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            60,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "id": "C",
+          "import_budget_kw": 20,
+          "base_load_kw": 6,
+          "chargers": 2,
+          "charger_kw": 11,
+          "connection_kw": 60,
+          "pv_kw": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "vehicles": [
+        {
+          "id": "EV1",
+          "building": "A",
+          "arrival_slot": 0,
+          "departure_slot": 16,
+          "requested_battery_kwh": 60,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV2",
+          "building": "A",
+          "arrival_slot": 0,
+          "departure_slot": 24,
+          "requested_battery_kwh": 60,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV3",
+          "building": "B",
+          "arrival_slot": 0,
+          "departure_slot": 12,
+          "requested_battery_kwh": 60,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV4",
+          "building": "B",
+          "arrival_slot": 4,
+          "departure_slot": 28,
+          "requested_battery_kwh": 60,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV5",
+          "building": "C",
+          "arrival_slot": 0,
+          "departure_slot": 20,
+          "requested_battery_kwh": 60,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        },
+        {
+          "id": "EV6",
+          "building": "C",
+          "arrival_slot": 8,
+          "departure_slot": 32,
+          "requested_battery_kwh": 60,
+          "max_ac_kw": 11,
+          "efficiency": 0.9
+        }
+      ],
+      "grid_export_limit_kw": 30,
+      "battery": {
+        "building": "B",
+        "capacity_kwh": 25,
+        "initial_kwh": 5,
+        "reserve_kwh": 5,
+        "power_kw": 8,
+        "efficiency": 0.95
+      }
+    },
+    "results": {
+      "independent": {
+        "policy": "fixed-budget first-come heuristic",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 0,
+        "grid_import_kwh": 340.25,
+        "grid_export_kwh": 0.0,
+        "curtailed_kwh": 0.0,
+        "peak_import_kw": 60,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 39.60000000000001,
+            "unmet_kwh": 20.39999999999999
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 23.400000000000002,
+            "unmet_kwh": 36.599999999999994
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 29.700000000000006,
+            "unmet_kwh": 30.299999999999994
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 45.62099999999999,
+            "unmet_kwh": 14.379000000000012
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 49.500000000000014,
+            "unmet_kwh": 10.499999999999986
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 37.80000000000001,
+            "unmet_kwh": 22.19999999999999
+          }
+        ]
+      },
+      "coordinated_heuristic": {
+        "policy": "coordinated earliest-departure heuristic",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 0,
+        "grid_import_kwh": 371.0,
+        "grid_export_kwh": 0.0,
+        "curtailed_kwh": 0.0,
+        "peak_import_kw": 60,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 39.60000000000001,
+            "unmet_kwh": 20.39999999999999
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 57.60000000000001,
+            "unmet_kwh": 2.3999999999999915
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 29.700000000000006,
+            "unmet_kwh": 30.299999999999994
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 46.29600000000002,
+            "unmet_kwh": 13.70399999999998
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 49.500000000000014,
+            "unmet_kwh": 10.499999999999986
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 30.600000000000005,
+            "unmet_kwh": 29.399999999999995
+          }
+        ]
+      },
+      "optimiser": {
+        "policy": "perfect-information MILP: minimum total unmet energy, then grid imports",
+        "data_kind": "synthetic assumptions, not a measured campus",
+        "vehicles_ready": 0,
+        "unmet_kwh": 106.70400010000009,
+        "grid_import_kwh": 370.99999987688506,
+        "final_battery_kwh": 5.0,
+        "outcomes": [
+          {
+            "vehicle": "EV1",
+            "delivered_kwh": 19.8,
+            "unmet_kwh": 40.2
+          },
+          {
+            "vehicle": "EV2",
+            "delivered_kwh": 44.49599989999991,
+            "unmet_kwh": 15.504000100000091
+          },
+          {
+            "vehicle": "EV3",
+            "delivered_kwh": 20.7,
+            "unmet_kwh": 39.3
+          },
+          {
+            "vehicle": "EV4",
+            "delivered_kwh": 59.400000000000006,
+            "unmet_kwh": 0.5999999999999943
+          },
+          {
+            "vehicle": "EV5",
+            "delivered_kwh": 49.5,
+            "unmet_kwh": 10.5
+          },
+          {
+            "vehicle": "EV6",
+            "delivered_kwh": 59.400000000000006,
+            "unmet_kwh": 0.5999999999999943
+          }
+        ]
+      },
+      "terminal_energy_comparable": true
+    }
+  }
+}
