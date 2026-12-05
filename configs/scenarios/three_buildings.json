@@ -1,0 +1,20 @@
+{
+  "name": "three-building-independent-baseline",
+  "data_kind": "synthetic assumptions, not a measured campus",
+  "interval_hours": 0.25,
+  "intervals": 32,
+  "grid_limit_kw": 60,
+  "buildings": [
+    {"id": "A", "import_budget_kw": 20, "base_load_kw": 8, "chargers": 2, "charger_kw": 11},
+    {"id": "B", "import_budget_kw": 20, "base_load_kw": 12, "chargers": 2, "charger_kw": 11},
+    {"id": "C", "import_budget_kw": 20, "base_load_kw": 6, "chargers": 2, "charger_kw": 11}
+  ],
+  "vehicles": [
+    {"id": "EV1", "building": "A", "arrival_slot": 0, "departure_slot": 16, "requested_battery_kwh": 24, "max_ac_kw": 11, "efficiency": 0.9},
+    {"id": "EV2", "building": "A", "arrival_slot": 0, "departure_slot": 24, "requested_battery_kwh": 24, "max_ac_kw": 11, "efficiency": 0.9},
+    {"id": "EV3", "building": "B", "arrival_slot": 0, "departure_slot": 12, "requested_battery_kwh": 24, "max_ac_kw": 11, "efficiency": 0.9},
+    {"id": "EV4", "building": "B", "arrival_slot": 4, "departure_slot": 28, "requested_battery_kwh": 24, "max_ac_kw": 11, "efficiency": 0.9},
+    {"id": "EV5", "building": "C", "arrival_slot": 0, "departure_slot": 20, "requested_battery_kwh": 24, "max_ac_kw": 11, "efficiency": 0.9},
+    {"id": "EV6", "building": "C", "arrival_slot": 8, "departure_slot": 32, "requested_battery_kwh": 24, "max_ac_kw": 11, "efficiency": 0.9}
+  ]
+}

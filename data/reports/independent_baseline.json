@@ -1,0 +1,479 @@
+{
+  "scenario": "three-building-independent-baseline",
+  "data_kind": "synthetic assumptions, not a measured campus",
+  "policy": "First come, vehicle ID breaks ties; fixed building budgets; slots cannot be subdivided.",
+  "vehicles_ready": 5,
+  "vehicle_count": 6,
+  "grid_energy_kwh": 365.3333333333333,
+  "peak_grid_kw": 60,
+  "outcomes": [
+    {
+      "vehicle": "EV1",
+      "requested_battery_kwh": 24,
+      "delivered_battery_kwh": 24.0,
+      "unmet_battery_kwh": 0
+    },
+    {
+      "vehicle": "EV2",
+      "requested_battery_kwh": 24,
+      "delivered_battery_kwh": 24.0,
+      "unmet_battery_kwh": 0
+    },
+    {
+      "vehicle": "EV3",
+      "requested_battery_kwh": 24,
+      "delivered_battery_kwh": 21.600000000000005,
+      "unmet_battery_kwh": 2.399999999999995
+    },
+    {
+      "vehicle": "EV4",
+      "requested_battery_kwh": 24,
+      "delivered_battery_kwh": 24.0,
+      "unmet_battery_kwh": 0
+    },
+    {
+      "vehicle": "EV5",
+      "requested_battery_kwh": 24,
+      "delivered_battery_kwh": 24.0,
+      "unmet_battery_kwh": 0
+    },
+    {
+      "vehicle": "EV6",
+      "requested_battery_kwh": 24,
+      "delivered_battery_kwh": 24.0,
+      "unmet_battery_kwh": 0
+    }
+  ],
+  "timeline": [
+    {
+      "slot": 0,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV5": 11
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 57
+    },
+    {
+      "slot": 1,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV5": 11
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 57
+    },
+    {
+      "slot": 2,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV5": 11
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 57
+    },
+    {
+      "slot": 3,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV5": 11
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 57
+    },
+    {
+      "slot": 4,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV4": 0,
+        "EV5": 11
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 57
+    },
+    {
+      "slot": 5,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV4": 0,
+        "EV5": 11
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 57
+    },
+    {
+      "slot": 6,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV4": 0,
+        "EV5": 11
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 57
+    },
+    {
+      "slot": 7,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV4": 0,
+        "EV5": 11
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 57
+    },
+    {
+      "slot": 8,
+      "charging_kw": {
+        "EV1": 11,
+        "EV2": 1,
+        "EV3": 8,
+        "EV4": 0,
+        "EV5": 11,
+        "EV6": 3
+      },
+      "building_import_kw": {
+        "A": 20,
+        "B": 20,
+        "C": 20
+      },
+      "grid_import_kw": 60
+    },
+    {
+      "slot": 9,
+      "charging_kw": {
+        "EV1": 7.666666666666657,
+        "EV2": 4.333333333333343,
+        "EV3": 8,
+        "EV4": 0,
+        "EV5": 7.666666666666657,
+        "EV6": 6.333333333333343
+      },
+      "building_import_kw": {
+        "A": 20.0,
+        "B": 20,
+        "C": 20.0
+      },
+      "grid_import_kw": 60.0
+    },
+    {
+      "slot": 10,
+      "charging_kw": {
+        "EV2": 11,
+        "EV3": 8,
+        "EV4": 0,
+        "EV6": 11
+      },
+      "building_import_kw": {
+        "A": 19,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 56
+    },
+    {
+      "slot": 11,
+      "charging_kw": {
+        "EV2": 11,
+        "EV3": 8,
+        "EV4": 0,
+        "EV6": 11
+      },
+      "building_import_kw": {
+        "A": 19,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 56
+    },
+    {
+      "slot": 12,
+      "charging_kw": {
+        "EV2": 11,
+        "EV4": 8,
+        "EV6": 11
+      },
+      "building_import_kw": {
+        "A": 19,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 56
+    },
+    {
+      "slot": 13,
+      "charging_kw": {
+        "EV2": 11,
+        "EV4": 8,
+        "EV6": 11
+      },
+      "building_import_kw": {
+        "A": 19,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 56
+    },
+    {
+      "slot": 14,
+      "charging_kw": {
+        "EV2": 11,
+        "EV4": 8,
+        "EV6": 11
+      },
+      "building_import_kw": {
+        "A": 19,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 56
+    },
+    {
+      "slot": 15,
+      "charging_kw": {
+        "EV2": 11,
+        "EV4": 8,
+        "EV6": 11
+      },
+      "building_import_kw": {
+        "A": 19,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 56
+    },
+    {
+      "slot": 16,
+      "charging_kw": {
+        "EV2": 11,
+        "EV4": 8,
+        "EV6": 11
+      },
+      "building_import_kw": {
+        "A": 19,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 56
+    },
+    {
+      "slot": 17,
+      "charging_kw": {
+        "EV2": 11,
+        "EV4": 8,
+        "EV6": 11
+      },
+      "building_import_kw": {
+        "A": 19,
+        "B": 20,
+        "C": 17
+      },
+      "grid_import_kw": 56
+    },
+    {
+      "slot": 18,
+      "charging_kw": {
+        "EV2": 5.333333333333314,
+        "EV4": 8,
+        "EV6": 9.333333333333307
+      },
+      "building_import_kw": {
+        "A": 13.333333333333314,
+        "B": 20,
+        "C": 15.333333333333307
+      },
+      "grid_import_kw": 48.66666666666662
+    },
+    {
+      "slot": 19,
+      "charging_kw": {
+        "EV4": 8
+      },
+      "building_import_kw": {
+        "A": 8,
+        "B": 20,
+        "C": 6
+      },
+      "grid_import_kw": 34
+    },
+    {
+      "slot": 20,
+      "charging_kw": {
+        "EV4": 8
+      },
+      "building_import_kw": {
+        "A": 8,
+        "B": 20,
+        "C": 6
+      },
+      "grid_import_kw": 34
+    },
+    {
+      "slot": 21,
+      "charging_kw": {
+        "EV4": 8
+      },
+      "building_import_kw": {
+        "A": 8,
+        "B": 20,
+        "C": 6
+      },
+      "grid_import_kw": 34
+    },
+    {
+      "slot": 22,
+      "charging_kw": {
+        "EV4": 8
+      },
+      "building_import_kw": {
+        "A": 8,
+        "B": 20,
+        "C": 6
+      },
+      "grid_import_kw": 34
+    },
+    {
+      "slot": 23,
+      "charging_kw": {
+        "EV4": 8
+      },
+      "building_import_kw": {
+        "A": 8,
+        "B": 20,
+        "C": 6
+      },
+      "grid_import_kw": 34
+    },
+    {
+      "slot": 24,
+      "charging_kw": {
+        "EV4": 8
+      },
+      "building_import_kw": {
+        "A": 8,
+        "B": 20,
+        "C": 6
+      },
+      "grid_import_kw": 34
+    },
+    {
+      "slot": 25,
+      "charging_kw": {
+        "EV4": 2.666666666666641
+      },
+      "building_import_kw": {
+        "A": 8,
+        "B": 14.666666666666641,
+        "C": 6
+      },
+      "grid_import_kw": 28.666666666666643
+    },
+    {
+      "slot": 26,
+      "charging_kw": {},
+      "building_import_kw": {
+        "A": 8,
+        "B": 12,
+        "C": 6
+      },
+      "grid_import_kw": 26
+    },
+    {
+      "slot": 27,
+      "charging_kw": {},
+      "building_import_kw": {
+        "A": 8,
+        "B": 12,
+        "C": 6
+      },
+      "grid_import_kw": 26
+    },
+    {
+      "slot": 28,
+      "charging_kw": {},
+      "building_import_kw": {
+        "A": 8,
+        "B": 12,
+        "C": 6
+      },
+      "grid_import_kw": 26
+    },
+    {
+      "slot": 29,
+      "charging_kw": {},
+      "building_import_kw": {
+        "A": 8,
+        "B": 12,
+        "C": 6
+      },
+      "grid_import_kw": 26
+    },
+    {
+      "slot": 30,
+      "charging_kw": {},
+      "building_import_kw": {
+        "A": 8,
+        "B": 12,
+        "C": 6
+      },
+      "grid_import_kw": 26
+    },
+    {
+      "slot": 31,
+      "charging_kw": {},
+      "building_import_kw": {
+        "A": 8,
+        "B": 12,
+        "C": 6
+      },
+      "grid_import_kw": 26
+    }
+  ]
+}
