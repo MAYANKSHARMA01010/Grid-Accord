@@ -72,3 +72,12 @@ and regular timestamp cadence, all EV session references, the 200-feeder invento
 UTC interval cadence and valid-count consistency. Source MD5 checksums are checked
 for preserved Zenodo files during preparation; feeder members are verified using
 ZIP CRC32. See per-source manifests and `data/datasets/ATTRIBUTION.md`.
+
+## Modelling audit
+
+Run `.venv/bin/python scripts/data/audit_datasets.py` after validation to rebuild
+`data/reports`, `configs/data_selection.json` and `docs/data-audit.md`. This profiles
+all 200 feeders, all solar tables and the complete EV low-frequency measurement
+file without modifying source data. Candidate feeders are selected on training
+coverage only. Reports distinguish recording duration from active charging time
+and flag unresolved clock semantics and missing vehicle specifications.

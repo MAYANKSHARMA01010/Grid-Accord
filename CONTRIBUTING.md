@@ -12,5 +12,8 @@ Parquet snapshots are maintained under `scripts/data` and `data/datasets`.
    Approved dataset snapshots belong in `data/datasets`, with Git LFS tracking,
    upstream attribution and provenance manifests.
 
+Small, reviewed audit reports may be committed under `data/reports`; transient
+logs and large experiment outputs remain local.
+
 Use notebooks for exploration and move reusable logic into the engine. Use
 `data/sample` only for small, clearly labelled synthetic fixtures.

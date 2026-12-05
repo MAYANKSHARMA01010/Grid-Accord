@@ -68,7 +68,7 @@ logic should not be duplicated in API handlers or frontend components. See
 
 ## First milestones
 
-1. Audit recent datasets and record measurement periods, licences and limitations.
+1. Completed: [dataset audit](docs/data-audit.md), quality reports and initial forecasting splits.
 2. Define a three-building synthetic network and EV request schema.
 3. Implement a reproducible baseline and constraint-respecting scheduler.
 4. Add API endpoints and a dashboard around the working engine.

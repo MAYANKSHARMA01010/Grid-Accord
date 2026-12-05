@@ -1,0 +1,21 @@
+table,system,rows,start_source_time,end_source_time,timezone,missing_rows,nonfinite_rows,negative_rows,minimum,maximum,unit
+p_watt_15min.parquet,1a,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,0,0.0,533.6133333333333,W
+p_watt_15min.parquet,1b,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,0,0.0,705.4966666666666,W
+p_watt_15min.parquet,2a,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,0,0.0,604.3666666666667,W
+p_watt_15min.parquet,2b,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,0,0.0,437.0466666666666,W
+p_watt_15min.parquet,1c,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,0,0.0,600.77,W
+p_watt_5min.parquet,1a,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,0,0.0,548.92,W
+p_watt_5min.parquet,1b,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,0,0.0,737.47,W
+p_watt_5min.parquet,2a,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,0,0.0,607.57,W
+p_watt_5min.parquet,2b,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,0,0.0,514.68,W
+p_watt_5min.parquet,1c,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,0,0.0,620.0,W
+t_celsius_15min.parquet,1a,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,0,19.073333333333334,33.22,degC (device temperature)
+t_celsius_15min.parquet,1b,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,0,0.0,32.49333333333333,degC (device temperature)
+t_celsius_15min.parquet,2a,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,89,-1.8533333333333335,47.13666666666666,degC (device temperature)
+t_celsius_15min.parquet,2b,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,1174,-4.603333333333333,39.336666666666666,degC (device temperature)
+t_celsius_15min.parquet,1c,70176,2024-01-01T00:00:00,2025-12-31T23:45:00,unspecified in source CSV,0,0,1134,-5.8500000000000005,38.830000000000005,degC (device temperature)
+t_celsius_5min.parquet,1a,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,0,0.0,34.25,degC (device temperature)
+t_celsius_5min.parquet,1b,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,0,0.0,32.78,degC (device temperature)
+t_celsius_5min.parquet,2a,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,262,-1.87,47.31,degC (device temperature)
+t_celsius_5min.parquet,2b,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,3506,-4.74,39.52,degC (device temperature)
+t_celsius_5min.parquet,1c,210528,2024-01-01T00:00:00,2025-12-31T23:55:00,unspecified in source CSV,0,0,3376,-5.98,39.2,degC (device temperature)

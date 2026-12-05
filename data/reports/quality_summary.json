@@ -1,0 +1,49 @@
+{
+  "source_manifest_sha256": {
+    "feederbw": "2d5e32829124780010f0c2143b0a387a8ebb520eadd1e1104f5742a642c7da0b",
+    "mpvbench": "6db8b54d4bab494d9efee9f9178cb7cb662ed9c02b1fec70c2d5d124553e3f93",
+    "kit_ev": "06b0333292beedf460ee1d097dd6d75b1d7e24931d5f283429c250203a530225"
+  },
+  "feeders": {
+    "count": 200,
+    "interval_rows": 14035200,
+    "missing_power_rows": 51344,
+    "incomplete_rows": 141618,
+    "negative_power_rows": 1158890,
+    "training_quality_candidates": [
+      45,
+      117,
+      68
+    ],
+    "selection_rule": "Lowest training missing/nonfinite rows, then incomplete training bins, then feeder ID. Holdout excluded from ranking."
+  },
+  "solar": {
+    "table_count": 4,
+    "system_count": 5,
+    "missing_cells": 0,
+    "negative_power_cells": 0,
+    "timezone_alignment": "unresolved; keep source-native clock for standalone forecasting"
+  },
+  "ev": {
+    "session_count": 18,
+    "measurement_rows": 24474687,
+    "sessions_without_battery_capacity": 7,
+    "missing_soc_rows": 2763135,
+    "invalid_soc_rows": 1105,
+    "missing_total_power_rows": 0,
+    "negative_total_power_rows": 567008,
+    "duration_definition": "Elapsed recording window, not necessarily active charging or a 0-100% charge.",
+    "timezone_alignment": "LF timezone unresolved; do not merge directly with UTC-aware ambient temperature"
+  },
+  "splits_utc": {
+    "train_end_exclusive": "2024-01-01T00:00:00+00:00",
+    "validation_end_exclusive": "2024-04-01T00:00:00+00:00",
+    "test": "2024-04-01 through end of recorded data"
+  },
+  "limitations": [
+    "Independent locations; no verified physical campus connections.",
+    "Feeder power already includes connected generation/loads; not standalone building demand.",
+    "Bookings, deadlines, network, storage and rooftop scaling remain explicit simulation assumptions.",
+    "No forecasting skill or scheduling savings have been evaluated by this audit."
+  ]
+}

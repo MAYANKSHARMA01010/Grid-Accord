@@ -1,0 +1,35 @@
+{
+  "purpose": "Initial standalone forecasting experiments; not three physically connected buildings",
+  "feeder_ids": [
+    45,
+    117,
+    68
+  ],
+  "feeder_target": "active_power_kW (net power; retain signed observations)",
+  "feeder_quality_policy": "Exclude nonfinite targets and bins without 15 valid source readings from scored targets. Do not fill holdout targets.",
+  "feeder_splits_utc": {
+    "train_end_exclusive": "2024-01-01T00:00:00+00:00",
+    "validation_end_exclusive": "2024-04-01T00:00:00+00:00",
+    "test": "2024-04-01 through end of recorded data"
+  },
+  "feeder_predictors": "Historical observations and calendar only initially; weather availability must be reviewed before inclusion.",
+  "solar_table": "mpvbench/p_watt_15min.parquet",
+  "solar_systems": [
+    "1a",
+    "1b",
+    "2a",
+    "2b",
+    "1c"
+  ],
+  "solar_splits_source_clock": {
+    "train": "2024-01-01 through 2024-09-30",
+    "validation": "2024-10-01 through 2024-12-31",
+    "test": "2025-01-01 through 2025-12-31"
+  },
+  "solar_timezone": "Unresolved; standalone forecasting only until documented alignment is established.",
+  "ev_role": "Charging-characteristic calibration only; not driver-arrival or departure prediction.",
+  "ev_quality_policy": "Treat SOC outside 0-100 as invalid, preserve raw observations, do not invent missing battery capacities; verify usable capacity and variant separately.",
+  "cross_dataset_join": "Disabled: different sites, date ranges and timestamp conventions.",
+  "baseline": "Same time yesterday, evaluated only where prior inputs and scored targets are valid.",
+  "performance_claims": "None yet; audit does not establish forecast accuracy or charging savings."
+}
