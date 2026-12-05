@@ -1,0 +1,1732 @@
+{
+  "independent": {
+    "policy": "fixed-budget first-come heuristic",
+    "data_kind": "synthetic assumptions, not a measured campus",
+    "vehicles_ready": 6,
+    "grid_import_kwh": 249.55999999999997,
+    "grid_export_kwh": 0.0,
+    "curtailed_kwh": 0.0,
+    "peak_import_kw": 60,
+    "final_battery_kwh": 5.0,
+    "outcomes": [
+      {
+        "vehicle": "EV1",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV2",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV3",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV4",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV5",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV6",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      }
+    ],
+    "timeline": [
+      {
+        "slot": 0,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": -29,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 6.9,
+        "grid_net_kw": 8
+      },
+      {
+        "slot": 1,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": -29,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 8.8,
+        "grid_net_kw": 8
+      },
+      {
+        "slot": 2,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": -29,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 10.700000000000001,
+        "grid_net_kw": 8
+      },
+      {
+        "slot": 3,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": -29,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 12.600000000000001,
+        "grid_net_kw": 8
+      },
+      {
+        "slot": 4,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11,
+          "EV4": 11
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": -18,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 14.500000000000002,
+        "grid_net_kw": 19
+      },
+      {
+        "slot": 5,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11,
+          "EV4": 11
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": -18,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 16.400000000000002,
+        "grid_net_kw": 19
+      },
+      {
+        "slot": 6,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11,
+          "EV4": 11
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": -18,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 18.3,
+        "grid_net_kw": 19
+      },
+      {
+        "slot": 7,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11,
+          "EV4": 11
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": -18,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 20.2,
+        "grid_net_kw": 19
+      },
+      {
+        "slot": 8,
+        "charging_kw": {
+          "EV1": 11,
+          "EV2": 1,
+          "EV3": 11,
+          "EV5": 11,
+          "EV4": 5,
+          "EV6": 3
+        },
+        "building_net_kw": {
+          "A": 20,
+          "B": 20,
+          "C": 20
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 18.094736842105263,
+        "grid_net_kw": 60
+      },
+      {
+        "slot": 9,
+        "charging_kw": {
+          "EV1": 7.666666666666657,
+          "EV2": 4.333333333333343,
+          "EV3": 7.666666666666657,
+          "EV5": 7.666666666666657,
+          "EV4": 8.333333333333343,
+          "EV6": 6.333333333333343
+        },
+        "building_net_kw": {
+          "A": 20.0,
+          "B": 20.0,
+          "C": 20.0
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 15.989473684210527,
+        "grid_net_kw": 60.0
+      },
+      {
+        "slot": 10,
+        "charging_kw": {
+          "EV2": 11,
+          "EV4": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 19,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 13.88421052631579,
+        "grid_net_kw": 51
+      },
+      {
+        "slot": 11,
+        "charging_kw": {
+          "EV2": 11,
+          "EV4": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 19,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 11.778947368421054,
+        "grid_net_kw": 51
+      },
+      {
+        "slot": 12,
+        "charging_kw": {
+          "EV2": 11,
+          "EV4": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 19,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 9.673684210526318,
+        "grid_net_kw": 51
+      },
+      {
+        "slot": 13,
+        "charging_kw": {
+          "EV2": 11,
+          "EV4": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 19,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 7.568421052631582,
+        "grid_net_kw": 51
+      },
+      {
+        "slot": 14,
+        "charging_kw": {
+          "EV2": 11,
+          "EV4": 5.333333333333314,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 19,
+          "B": 9.333333333333314,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 5.463157894736845,
+        "grid_net_kw": 45.333333333333314
+      },
+      {
+        "slot": 15,
+        "charging_kw": {
+          "EV2": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 19,
+          "B": 10.239999999999988,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 1.7600000000000122,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 46.23999999999999
+      },
+      {
+        "slot": 16,
+        "charging_kw": {
+          "EV2": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 19,
+          "B": 12.0,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 48.0
+      },
+      {
+        "slot": 17,
+        "charging_kw": {
+          "EV2": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 19,
+          "B": 12.0,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 48.0
+      },
+      {
+        "slot": 18,
+        "charging_kw": {
+          "EV2": 5.333333333333314,
+          "EV6": 9.333333333333307
+        },
+        "building_net_kw": {
+          "A": 13.333333333333314,
+          "B": 12.0,
+          "C": 15.333333333333307
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 40.66666666666662
+      },
+      {
+        "slot": 19,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 20,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 21,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 22,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 23,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 24,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 25,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 26,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 27,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 28,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 29,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 30,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 31,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      }
+    ]
+  },
+  "coordinated": {
+    "policy": "coordinated earliest-departure heuristic",
+    "data_kind": "synthetic assumptions, not a measured campus",
+    "vehicles_ready": 6,
+    "grid_import_kwh": 249.55999999999997,
+    "grid_export_kwh": 0.0,
+    "curtailed_kwh": 0.0,
+    "peak_import_kw": 60,
+    "final_battery_kwh": 5.0,
+    "outcomes": [
+      {
+        "vehicle": "EV1",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV2",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV3",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV4",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV5",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      },
+      {
+        "vehicle": "EV6",
+        "delivered_kwh": 24.0,
+        "unmet_kwh": 0
+      }
+    ],
+    "timeline": [
+      {
+        "slot": 0,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 11
+        },
+        "building_net_kw": {
+          "A": 30,
+          "B": -29,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 6.9,
+        "grid_net_kw": 18
+      },
+      {
+        "slot": 1,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 11
+        },
+        "building_net_kw": {
+          "A": 30,
+          "B": -29,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 8.8,
+        "grid_net_kw": 18
+      },
+      {
+        "slot": 2,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 11
+        },
+        "building_net_kw": {
+          "A": 30,
+          "B": -29,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 10.700000000000001,
+        "grid_net_kw": 18
+      },
+      {
+        "slot": 3,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 11
+        },
+        "building_net_kw": {
+          "A": 30,
+          "B": -29,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 12.600000000000001,
+        "grid_net_kw": 18
+      },
+      {
+        "slot": 4,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 11,
+          "EV4": 11
+        },
+        "building_net_kw": {
+          "A": 30,
+          "B": -18,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 14.500000000000002,
+        "grid_net_kw": 29
+      },
+      {
+        "slot": 5,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 11,
+          "EV4": 11
+        },
+        "building_net_kw": {
+          "A": 30,
+          "B": -18,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 16.400000000000002,
+        "grid_net_kw": 29
+      },
+      {
+        "slot": 6,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 11,
+          "EV4": 11
+        },
+        "building_net_kw": {
+          "A": 30,
+          "B": -18,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 18.3,
+        "grid_net_kw": 29
+      },
+      {
+        "slot": 7,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 11,
+          "EV4": 11
+        },
+        "building_net_kw": {
+          "A": 30,
+          "B": -18,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 60,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 8,
+        "battery_discharge_kw": 0,
+        "battery_energy_kwh": 20.2,
+        "grid_net_kw": 29
+      },
+      {
+        "slot": 8,
+        "charging_kw": {
+          "EV3": 11,
+          "EV1": 11,
+          "EV5": 11,
+          "EV2": 9
+        },
+        "building_net_kw": {
+          "A": 28,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 18.094736842105263,
+        "grid_net_kw": 60
+      },
+      {
+        "slot": 9,
+        "charging_kw": {
+          "EV3": 7.666666666666657,
+          "EV1": 7.666666666666657,
+          "EV5": 7.666666666666657,
+          "EV2": 9.66666666666667,
+          "EV4": 9.333333333333357
+        },
+        "building_net_kw": {
+          "A": 25.33333333333333,
+          "B": 21.000000000000014,
+          "C": 13.666666666666657
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 15.989473684210527,
+        "grid_net_kw": 60.0
+      },
+      {
+        "slot": 10,
+        "charging_kw": {
+          "EV4": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 13.88421052631579,
+        "grid_net_kw": 40
+      },
+      {
+        "slot": 11,
+        "charging_kw": {
+          "EV4": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 11.778947368421054,
+        "grid_net_kw": 40
+      },
+      {
+        "slot": 12,
+        "charging_kw": {
+          "EV4": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 9.673684210526318,
+        "grid_net_kw": 40
+      },
+      {
+        "slot": 13,
+        "charging_kw": {
+          "EV4": 11,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 15,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 7.568421052631582,
+        "grid_net_kw": 40
+      },
+      {
+        "slot": 14,
+        "charging_kw": {
+          "EV4": 9.333333333333291,
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 13.333333333333291,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 8,
+        "battery_energy_kwh": 5.463157894736845,
+        "grid_net_kw": 38.33333333333329
+      },
+      {
+        "slot": 15,
+        "charging_kw": {
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 10.239999999999988,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0.0,
+        "battery_discharge_kw": 1.7600000000000122,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 35.23999999999999
+      },
+      {
+        "slot": 16,
+        "charging_kw": {
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 37.0
+      },
+      {
+        "slot": 17,
+        "charging_kw": {
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 37.0
+      },
+      {
+        "slot": 18,
+        "charging_kw": {
+          "EV6": 11
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 17
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 37.0
+      },
+      {
+        "slot": 19,
+        "charging_kw": {
+          "EV6": 7.666666666666657
+        },
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 13.666666666666657
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 33.66666666666666
+      },
+      {
+        "slot": 20,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 21,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 22,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 23,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 24,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 25,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 26,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 27,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 28,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 29,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 30,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      },
+      {
+        "slot": 31,
+        "charging_kw": {},
+        "building_net_kw": {
+          "A": 8,
+          "B": 12.0,
+          "C": 6
+        },
+        "pv_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "curtailment_kw": {
+          "A": 0,
+          "B": 0,
+          "C": 0
+        },
+        "battery_charge_kw": 0,
+        "battery_discharge_kw": 0.0,
+        "battery_energy_kwh": 5.0,
+        "grid_net_kw": 26.0
+      }
+    ]
+  }
+}
