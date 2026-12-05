@@ -1,0 +1,278 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-05T06:13:37.117283+00:00",
+  "title": "Design System: Grid Accord",
+  "extensions": {
+    "colorMeta": {
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Canvas",
+        "tonalRamp": [
+          "oklch(15% 0.018 250)",
+          "oklch(25% 0.018 250)",
+          "oklch(35% 0.018 250)",
+          "oklch(45% 0.018 250)",
+          "oklch(60% 0.018 250)",
+          "oklch(75% 0.018 250)",
+          "oklch(85% 0.018 250)",
+          "oklch(95% 0.018 250)"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Surface",
+        "tonalRamp": [
+          "oklch(15% 0.008 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(45% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(75% 0.008 250)",
+          "oklch(85% 0.008 250)",
+          "oklch(95% 0.008 250)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "oklch(15% 0.018 250)",
+          "oklch(25% 0.018 250)",
+          "oklch(35% 0.018 250)",
+          "oklch(45% 0.018 250)",
+          "oklch(60% 0.018 250)",
+          "oklch(75% 0.018 250)",
+          "oklch(85% 0.018 250)",
+          "oklch(95% 0.018 250)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted",
+        "tonalRamp": [
+          "oklch(15% 0.018 250)",
+          "oklch(25% 0.018 250)",
+          "oklch(35% 0.018 250)",
+          "oklch(45% 0.018 250)",
+          "oklch(60% 0.018 250)",
+          "oklch(75% 0.018 250)",
+          "oklch(85% 0.018 250)",
+          "oklch(95% 0.018 250)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "Action",
+        "tonalRamp": [
+          "oklch(15% 0.025 255)",
+          "oklch(25% 0.12 255)",
+          "oklch(35% 0.12 255)",
+          "oklch(45% 0.12 255)",
+          "oklch(60% 0.12 255)",
+          "oklch(75% 0.12 255)",
+          "oklch(85% 0.12 255)",
+          "oklch(95% 0.025 255)"
+        ]
+      },
+      "action-hover": {
+        "role": "primary",
+        "displayName": "Action Hover",
+        "tonalRamp": [
+          "oklch(15% 0.018 250)",
+          "oklch(25% 0.018 250)",
+          "oklch(35% 0.018 250)",
+          "oklch(45% 0.018 250)",
+          "oklch(60% 0.018 250)",
+          "oklch(75% 0.018 250)",
+          "oklch(85% 0.018 250)",
+          "oklch(95% 0.018 250)"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.008 250)",
+          "oklch(25% 0.008 250)",
+          "oklch(35% 0.008 250)",
+          "oklch(45% 0.008 250)",
+          "oklch(60% 0.008 250)",
+          "oklch(75% 0.008 250)",
+          "oklch(85% 0.008 250)",
+          "oklch(95% 0.008 250)"
+        ]
+      },
+      "solar": {
+        "role": "secondary",
+        "displayName": "Solar",
+        "tonalRamp": [
+          "oklch(15% 0.025 70)",
+          "oklch(25% 0.09 70)",
+          "oklch(35% 0.09 70)",
+          "oklch(45% 0.09 70)",
+          "oklch(60% 0.09 70)",
+          "oklch(75% 0.09 70)",
+          "oklch(85% 0.09 70)",
+          "oklch(95% 0.025 70)"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Teal",
+        "tonalRamp": [
+          "oklch(15% 0.025 190)",
+          "oklch(25% 0.07 190)",
+          "oklch(35% 0.07 190)",
+          "oklch(45% 0.07 190)",
+          "oklch(60% 0.07 190)",
+          "oklch(75% 0.07 190)",
+          "oklch(85% 0.07 190)",
+          "oklch(95% 0.025 190)"
+        ]
+      },
+      "error": {
+        "role": "neutral",
+        "displayName": "Error",
+        "tonalRamp": [
+          "oklch(15% 0.025 28)",
+          "oklch(25% 0.12 28)",
+          "oklch(35% 0.12 28)",
+          "oklch(45% 0.12 28)",
+          "oklch(60% 0.12 28)",
+          "oklch(75% 0.12 28)",
+          "oklch(85% 0.12 28)",
+          "oklch(95% 0.025 28)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page heading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Panel headings."
+      },
+      "section-title": {
+        "displayName": "Section Title",
+        "purpose": "Subsection headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Main prose and controls."
+      },
+      "table": {
+        "displayName": "Table",
+        "purpose": "Data tables."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Supporting labels, captions, legends and chart axes."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "button-background",
+        "value": "background-color 180ms ease-out",
+        "purpose": "Button fill changes; removed under reduced motion."
+      },
+      {
+        "name": "scroll",
+        "value": "smooth",
+        "purpose": "Anchor navigation; auto under reduced motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "single-column",
+        "value": "900px"
+      },
+      {
+        "name": "mobile",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Run the chosen simulation.",
+      "html": "<button class=\"ds-primary\">Run simulation</button>",
+      "css": ".ds-primary{font-family:\"Source Sans 3 Variable\",\"Source Sans 3\",sans-serif;font-size:18px;min-height:44px;border-radius:6px;padding:10px 20px;font-weight:600;cursor:pointer;transition:background-color 180ms ease-out;background:var(--action,#245ea8);color:#fff;border:1px solid transparent}.ds-primary:hover{background:var(--action-hover,#194b89)}.ds-primary:active{background:#153b6e}.ds-primary:focus-visible{outline:3px solid var(--action,#245ea8);outline-offset:4px;}.ds-primary:disabled{opacity:.55;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-primary{transition:none}}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Compare policies or download a result.",
+      "html": "<button class=\"ds-secondary\">Compare policies</button>",
+      "css": ".ds-secondary{font-family:\"Source Sans 3 Variable\",\"Source Sans 3\",sans-serif;font-size:18px;min-height:44px;border-radius:6px;padding:10px 20px;font-weight:600;cursor:pointer;transition:background-color 180ms ease-out;background:var(--surface,#fff);color:var(--ink,#162433);border:1px solid var(--rule,#cbd5df)}.ds-secondary:hover{background:#e7eef7}.ds-secondary:active{background:#d7e4f5}.ds-secondary:focus-visible{outline:3px solid var(--action,#245ea8);outline-offset:4px;}.ds-secondary:disabled{opacity:.55;cursor:not-allowed}@media(prefers-reduced-motion:reduce){.ds-secondary{transition:none}}"
+    },
+    {
+      "name": "Scenario select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Labelled native selection field.",
+      "html": "<label class=\"ds-label\" for=\"ds-scenario\">Scenario</label><select class=\"ds-select\" id=\"ds-scenario\"><option>Three-building shared network</option><option>Low solar</option></select>",
+      "css": ".ds-label{font-family:\"Source Sans 3 Variable\",\"Source Sans 3\",sans-serif;font-size:18px;display:block;font-weight:600;margin-bottom:6px;color:var(--ink,#162433)}.ds-select{font-family:\"Source Sans 3 Variable\",\"Source Sans 3\",sans-serif;font-size:18px;width:100%;min-height:44px;border-radius:6px;padding:10px 30px 10px 12px;background:var(--surface,#fff);color:var(--ink,#162433);border:1px solid #8a9bac;cursor:pointer}.ds-select:focus-visible{outline:3px solid var(--action,#245ea8);outline-offset:4px;}.ds-select:disabled{opacity:.55;cursor:not-allowed}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Flat grouping surface for dashboard sections.",
+      "html": "<section class=\"ds-panel\"><h2>Building energy flow</h2><p>Inspect the computed interval.</p></section>",
+      "css": ".ds-panel{font-family:\"Source Sans 3 Variable\",\"Source Sans 3\",sans-serif;font-size:18px;background:var(--surface,#fff);color:var(--ink,#162433);border-radius:12px;padding:24px}.ds-panel h2{font-size:24px;font-weight:650;line-height:1.25;margin:0 0 12px}.ds-panel p{line-height:1.5;margin:0}"
+    },
+    {
+      "name": "Network tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "Passive scenario descriptor.",
+      "html": "<span class=\"ds-tag\">Synthetic network</span>",
+      "css": ".ds-tag{font-family:\"Source Sans 3 Variable\",\"Source Sans 3\",sans-serif;font-size:18px;font-size:14px;background:#edf2f7;color:var(--muted,#4a5c6d);padding:4px 8px;border-radius:6px;white-space:nowrap}"
+    },
+    {
+      "name": "Header navigation",
+      "kind": "nav",
+      "description": "Anchor navigation on the navy header.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Main navigation\"><a href=\"#simulation\">Simulation</a><a href=\"#evidence\">Evidence</a><a href=\"#assumptions\">Assumptions</a></nav>",
+      "css": ".ds-nav{font-family:\"Source Sans 3 Variable\",\"Source Sans 3\",sans-serif;font-size:18px;display:flex;flex-wrap:wrap;gap:28px;background:var(--ink,#162433);padding:16px 24px}.ds-nav a{color:#fff;text-decoration:none;padding:8px 0}.ds-nav a:hover{color:#d2e3ff;text-decoration:underline}.ds-nav a:focus-visible{outline:3px solid var(--action,#245ea8);outline-offset:4px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Conventional engineering dashboard",
+    "overview": "The conventional dashboard uses a light grey canvas, white panels and a navy header. Blue identifies actions and grid import, ochre identifies solar and teal identifies EV charging. The presentation prioritises readable measurements, clear controls and visible assumptions.\n\nA single Source Sans 3 family and tabular numerals keep the interface consistent. Panels group related information without shadows; charts, tables and status messages carry the detail. There are no production raster assets.",
+    "keyCharacteristics": [
+      "Light canvas and flat white panels.",
+      "Explicit engineering units and tabular measurements.",
+      "Native controls with visible keyboard focus."
+    ],
+    "rules": [
+      {
+        "name": "The Series Identity Rule",
+        "body": "Preserve the existing grid, solar and EV colour assignments together with their line styles.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do retain explicit units beside measurements and in table headings.",
+      "Do pair chart colour with solid, dashed or dotted line styles and a text legend.",
+      "Do keep labels outside the scaled SVG so chart text remains readable.",
+      "Do preserve visible keyboard focus and reduced-motion handling."
+    ],
+    "donts": [
+      "Don't use a colour change alone to distinguish chart series.",
+      "Don't add decorative shadows to the existing flat panel system.",
+      "Don't shrink chart labels with the SVG viewport."
+    ]
+  }
+}

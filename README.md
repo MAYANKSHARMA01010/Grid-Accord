@@ -11,7 +11,7 @@ engine, API and dashboard.
 
 ```text
 Grid-Accord/
-├── frontend/          # Planned Next.js / React dashboard
+├── frontend/          # Next.js / React dashboard
 │   ├── src/
 │   │   ├── app/       # Routes and layouts
 │   │   ├── components/ # Reusable UI components
@@ -19,7 +19,7 @@ Grid-Accord/
 │   │   └── types/     # Frontend data types
 │   ├── public/        # Static assets
 │   └── tests/         # Frontend checks
-├── backend/           # Planned FastAPI application
+├── backend/           # FastAPI application
 │   ├── app/
 │   │   ├── api/v1/    # Versioned HTTP endpoints
 │   │   ├── core/      # Settings and application infrastructure
@@ -45,7 +45,7 @@ Grid-Accord/
 
 ## Status
 
-The frontend is scaffolded. The Python simulation, optimisation and forecasting
+The [dashboard](frontend/README.md) runs scenarios and displays API-computed building flows, vehicle service and policy comparisons. The Python simulation, optimisation and forecasting
 prototypes are implemented, with a runnable [FastAPI backend](backend/README.md). Project-ready external Parquet measurements and
 reproducible preparation/validation scripts are available under `data/datasets`
 and `scripts/data`. Install Git LFS and run `git lfs pull` to fetch binary data.
@@ -68,11 +68,11 @@ logic should not be duplicated in API handlers or frontend components. See
 
 ## First milestones
 
-1. Completed: [dataset audit](docs/data-audit.md), quality reports and initial forecasting splits.
-2. Define a three-building synthetic network and EV request schema.
-3. Implement a reproducible baseline and constraint-respecting scheduler.
-4. Add API endpoints and a dashboard around the working engine.
-5. Compare independent and coordinated operation under equal resources.
+1. Completed: [dataset audit](docs/data-audit.md), quality reports and forecasting splits.
+2. Completed: three-building synthetic network and EV request schema.
+3. Completed: baseline, constrained optimisation and rolling forecast control.
+4. Completed: local FastAPI endpoints and an interactive dashboard.
+5. Completed: policy comparisons, including mixed results and explicit limitations.
 
 The campus network is a simulated scenario, not a verified installation at
 Garching or a Max Planck institute. Measured data, estimates and simulated inputs

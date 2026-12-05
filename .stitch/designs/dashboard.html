@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grid Accord — Evidence Dashboard</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#245ea8",
+            "tertiary-fixed-dim": "#ffb781",
+            "on-primary-fixed-variant": "#00468b",
+            "surface": "#FFFFFF",
+            "surface-variant": "#e0e3e7",
+            "tertiary-container": "#924b00",
+            "on-error-container": "#93000a",
+            "outline": "#727782",
+            "secondary-energy": "#147D79",
+            "error": "#B42318",
+            "inverse-primary": "#a8c8ff",
+            "secondary-fixed": "#99f2ec",
+            "solar-data": "#A26414",
+            "primary-fixed": "#d6e3ff",
+            "error-container": "#ffdad6",
+            "surface-dim": "#d7dade",
+            "on-primary-container": "#c6d9ff",
+            "inverse-on-surface": "#eef1f5",
+            "surface-container-high": "#e5e8ec",
+            "inverse-surface": "#2d3134",
+            "on-error": "#ffffff",
+            "on-tertiary": "#ffffff",
+            "surface-container-lowest": "#ffffff",
+            "background": "#f7fafe",
+            "surface-bright": "#f7fafe",
+            "on-secondary-fixed": "#00201f",
+            "surface-container-highest": "#e0e3e7",
+            "tertiary-fixed": "#ffdcc4",
+            "primary-fixed-dim": "#a8c8ff",
+            "on-tertiary-container": "#ffceac",
+            "secondary": "#006a66",
+            "ink": "#162433",
+            "primary-container": "#245ea8",
+            "surface-container": "#ebeef2",
+            "on-primary-fixed": "#001b3d",
+            "outline-variant": "#c2c6d3",
+            "primary-action": "#245EA8",
+            "tertiary": "#6f3800",
+            "on-tertiary-fixed-variant": "#703800",
+            "secondary-fixed-dim": "#7dd5d0",
+            "secondary-container": "#99f2ec",
+            "on-surface-variant": "#424751",
+            "on-secondary-container": "#00716d",
+            "on-primary": "#ffffff",
+            "canvas": "#F2F5F9",
+            "on-surface": "#181c1f",
+            "rule": "#CBD5DF",
+            "on-tertiary-fixed": "#2f1400",
+            "on-background": "#181c1f",
+            "on-secondary-fixed-variant": "#00504d",
+            "surface-container-low": "#f1f4f8",
+            "primary": "#00468a",
+            "on-secondary": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.125rem",
+            "lg": "0.25rem",
+            "xl": "0.5rem",
+            "full": "0.75rem"
+          },
+          "spacing": {
+            "space-md": "24px",
+            "space-sm": "16px",
+            "space-lg": "32px",
+            "space-xl": "40px",
+            "space-xs": "8px",
+            "margin": "40px",
+            "gutter": "24px"
+          },
+          "fontFamily": {
+            "headline-md": ["\"Source Sans 3\""],
+            "label-lg": ["\"Source Sans 3\""],
+            "body-md": ["\"Source Sans 3\""],
+            "headline-sm": ["\"Source Sans 3\""],
+            "headline-lg": ["\"Source Sans 3\""],
+            "label-md": ["\"Source Sans 3\""],
+            "tabular-nums": ["\"Source Sans 3\""],
+            "body-lg": ["\"Source Sans 3\""]
+          },
+          "fontSize": {
+            "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+            "label-lg": ["16px", { "lineHeight": "22px", "fontWeight": "600" }],
+            "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "headline-sm": ["20px", { "lineHeight": "28px", "fontWeight": "600" }],
+            "headline-lg": ["30px", { "lineHeight": "38px", "fontWeight": "600" }],
+            "label-md": ["14px", { "lineHeight": "20px", "fontWeight": "600" }],
+            "tabular-nums": ["16px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-lg": ["18px", { "lineHeight": "26px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+</head>
+<body class="bg-canvas text-on-surface font-body-md text-body-md antialiased min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="sticky top-0 z-30 docked full-width bg-surface dark:bg-inverse-surface border-b border-rule dark:border-outline">
+<div class="flex justify-between items-center w-full max-w-7xl mx-auto px-space-sm md:px-margin py-space-sm">
+<div class="flex items-center gap-space-lg">
+<a class="font-headline-md text-headline-md text-ink dark:text-inverse-on-surface tracking-tight focus:outline-2 focus:outline-primary dark:focus:outline-inverse-primary" href="#top">
+          Grid Accord
+        </a>
+<nav aria-label="Primary navigation" class="hidden md:flex items-center gap-space-md">
+<a class="border-b-2 border-primary text-primary dark:border-inverse-primary dark:text-inverse-primary font-label-lg text-label-lg pb-1 hover:text-primary dark:hover:text-inverse-primary focus:outline-2 focus:outline-primary dark:focus:outline-inverse-primary transition-colors duration-150" href="#simulation">
+            Simulation
+          </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-1 hover:text-primary dark:hover:text-inverse-primary focus:outline-2 focus:outline-primary dark:focus:outline-inverse-primary transition-colors duration-150" href="#evidence">
+            Evidence
+          </a>
+<a class="text-on-surface-variant dark:text-surface-variant font-label-lg text-label-lg pb-1 hover:text-primary dark:hover:text-inverse-primary focus:outline-2 focus:outline-primary dark:focus:outline-inverse-primary transition-colors duration-150" href="#assumptions">
+            Assumptions
+          </a>
+</nav>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center px-3 py-1 rounded-lg bg-surface-container text-on-surface-variant border border-rule font-label-md text-label-md">
+          Research Prototype
+        </span>
+</div>
+</div>
+<!-- Mobile Navigation -->
+<nav aria-label="Mobile navigation" class="flex md:hidden items-center justify-around border-t border-rule px-space-sm py-2 bg-surface">
+<a class="border-b-2 border-primary text-primary font-label-md text-label-md pb-1" href="#simulation">Simulation</a>
+<a class="text-on-surface-variant font-label-md text-label-md pb-1" href="#evidence">Evidence</a>
+<a class="text-on-surface-variant font-label-md text-label-md pb-1" href="#assumptions">Assumptions</a>
+</nav>
+</header>
+<main class="flex-1 w-full max-w-7xl mx-auto px-space-sm md:px-margin py-space-lg space-y-space-md" id="top">
+<!-- Introduction -->
+<section aria-labelledby="intro-heading" class="space-y-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-ink" id="intro-heading">
+        Connected buildings. Comparable outcomes.
+      </h1>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-3xl">
+        A synthetic engineering demonstration comparing coordinated EV charging and stationary battery dispatch against baseline charging policies across three modelled buildings. All figures are illustrative outputs from synthetic datasets, not measured campus telemetry.
+      </p>
+</section>
+<!-- Scenario Controls -->
+<section aria-labelledby="controls-heading" class="bg-surface rounded-full border border-rule p-space-md space-y-space-sm" id="simulation">
+<div class="flex flex-wrap items-center justify-between gap-space-xs border-b border-rule pb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-ink" id="controls-heading">Scenario Controls</h2>
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface-container-low border border-rule font-label-md text-label-md text-on-surface-variant">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">schedule</span>
+          15-minute intervals
+        </span>
+</div>
+<form class="grid grid-cols-1 md:grid-cols-12 gap-space-sm items-end" id="simulation-form">
+<div class="md:col-span-5 space-y-1">
+<label class="block font-label-md text-label-md text-ink" for="scenario-select">
+            Scenario
+          </label>
+<select class="w-full rounded-lg border border-rule bg-surface text-on-surface font-body-md text-body-md px-3 py-2 focus:outline-2 focus:outline-primary focus:border-primary" id="scenario-select" name="scenario">
+<option value="weekday-peak">Synthetic Campus — Weekday Peak</option>
+<option value="high-solar">Synthetic Campus — High Solar Weekend</option>
+<option value="evening-ramp">Synthetic Campus — Evening Ramp</option>
+</select>
+</div>
+<div class="md:col-span-5 space-y-1">
+<label class="block font-label-md text-label-md text-ink" for="policy-select">
+            Policy
+          </label>
+<select class="w-full rounded-lg border border-rule bg-surface text-on-surface font-body-md text-body-md px-3 py-2 focus:outline-2 focus:outline-primary focus:border-primary" id="policy-select" name="policy">
+<option value="coordinated">Coordinated EV + Battery Dispatch</option>
+<option value="uncontrolled">Uncontrolled Charging</option>
+<option value="solar-first">Solar-First</option>
+</select>
+</div>
+<div class="md:col-span-2">
+<button class="w-full inline-flex items-center justify-center gap-2 rounded-lg bg-primary-action hover:bg-primary text-on-primary font-label-lg text-label-lg px-4 py-2.5 focus:outline-2 focus:outline-offset-2 focus:outline-primary disabled:opacity-40 disabled:pointer-events-none transition-colors duration-150" id="run-btn" type="submit">
+<span aria-hidden="true" class="material-symbols-outlined text-[20px]">play_arrow</span>
+            Run simulation
+          </button>
+</div>
+</form>
+<!-- Status Banner -->
+<div aria-live="polite" class="flex items-center justify-between gap-space-sm rounded-lg bg-surface-container-low border border-rule px-3 py-2 font-label-md text-label-md text-on-surface-variant" id="status-banner" role="status">
+<div class="flex items-center gap-2">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px] text-primary-action">info</span>
+<span id="status-text">Ready: Showing illustrative baseline for Synthetic Campus — Weekday Peak (Coordinated EV + Battery Dispatch).</span>
+</div>
+<span class="font-tabular-nums tabular-nums text-on-surface-variant">96 intervals (24h)</span>
+</div>
+</section>
+<!-- Main Work Area (Two-column asymmetric layout) -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- Larger Left Region -->
+<div class="lg:col-span-8 space-y-gutter">
+<!-- Three-Building Energy Flow Diagram -->
+<section aria-labelledby="flow-heading" class="bg-surface rounded-full border border-rule p-space-md space-y-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-xs border-b border-rule pb-space-xs">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-ink" id="flow-heading">Three-Building Energy Flow</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">
+                Interval <span class="font-tabular-nums tabular-nums text-ink" id="interval-label">12:00 – 12:15</span> · All values synthetic / illustrative
+              </p>
+</div>
+<div class="flex flex-wrap items-center gap-3 font-label-md text-label-md">
+<span class="inline-flex items-center gap-1.5 text-primary-action">
+<span aria-hidden="true" class="w-2.5 h-2.5 rounded-lg bg-primary-action inline-block"></span>
+                Grid Import
+              </span>
+<span class="inline-flex items-center gap-1.5 text-solar-data">
+<span aria-hidden="true" class="w-2.5 h-2.5 rounded-lg bg-solar-data inline-block"></span>
+                Solar Generation
+              </span>
+<span class="inline-flex items-center gap-1.5 text-secondary-energy">
+<span aria-hidden="true" class="w-2.5 h-2.5 rounded-lg bg-secondary-energy inline-block"></span>
+                Stationary Battery
+              </span>
+</div>
+</div>
+<!-- Summary KPI Strip -->
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-space-sm">
+<div class="rounded-lg border border-rule bg-surface-container-low p-3">
+<div class="font-label-md text-label-md text-on-surface-variant">Total Grid Import (24h)</div>
+<div class="font-headline-md text-headline-md text-primary-action font-tabular-nums tabular-nums mt-0.5" id="kpi-grid-import">249.56 kWh</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-0.5">Illustrative, not a guaranteed saving</div>
+</div>
+<div class="rounded-lg border border-rule bg-surface-container-low p-3">
+<div class="font-label-md text-label-md text-on-surface-variant">Solar Self-Consumption</div>
+<div class="font-headline-md text-headline-md text-solar-data font-tabular-nums tabular-nums mt-0.5" id="kpi-solar-pct">78.4 %</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-0.5">Synthetic PV array output</div>
+</div>
+<div class="rounded-lg border border-rule bg-surface-container-low p-3">
+<div class="font-label-md text-label-md text-on-surface-variant">EV Service Status</div>
+<div class="font-headline-md text-headline-md text-secondary-energy font-tabular-nums tabular-nums mt-0.5" id="kpi-evs-ready">6 / 6 EVs ready</div>
+<div class="font-label-md text-label-md text-on-surface-variant mt-0.5">Target departure met (illustrative)</div>
+</div>
+</div>
+<!-- Three-Building Cards -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-space-sm pt-space-xs">
+<!-- Building A -->
+<article class="rounded-lg border border-rule bg-surface p-space-sm space-y-3">
+<div class="flex items-center justify-between border-b border-rule pb-2">
+<h3 class="font-label-lg text-label-lg text-ink">Building A</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Office + PV</span>
+</div>
+<dl class="space-y-2 font-tabular-nums tabular-nums text-body-md">
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Grid Import</dt>
+<dd class="font-semibold text-primary-action" id="bldg-a-grid">12.4 kW</dd>
+</div>
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Solar Gen</dt>
+<dd class="font-semibold text-solar-data" id="bldg-a-solar">28.0 kW</dd>
+</div>
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Battery</dt>
+<dd class="font-semibold text-secondary-energy" id="bldg-a-batt">+4.2 kW</dd>
+</div>
+<div class="flex justify-between border-t border-rule pt-2">
+<dt class="text-on-surface-variant">EV Charging</dt>
+<dd class="font-semibold text-ink" id="bldg-a-ev">14.8 kW</dd>
+</div>
+</dl>
+</article>
+<!-- Building B -->
+<article class="rounded-lg border border-rule bg-surface p-space-sm space-y-3">
+<div class="flex items-center justify-between border-b border-rule pb-2">
+<h3 class="font-label-lg text-label-lg text-ink">Building B</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Lab + Storage</span>
+</div>
+<dl class="space-y-2 font-tabular-nums tabular-nums text-body-md">
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Grid Import</dt>
+<dd class="font-semibold text-primary-action" id="bldg-b-grid">18.6 kW</dd>
+</div>
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Solar Gen</dt>
+<dd class="font-semibold text-solar-data" id="bldg-b-solar">16.5 kW</dd>
+</div>
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Battery</dt>
+<dd class="font-semibold text-secondary-energy" id="bldg-b-batt">-6.0 kW</dd>
+</div>
+<div class="flex justify-between border-t border-rule pt-2">
+<dt class="text-on-surface-variant">EV Charging</dt>
+<dd class="font-semibold text-ink" id="bldg-b-ev">11.2 kW</dd>
+</div>
+</dl>
+</article>
+<!-- Building C -->
+<article class="rounded-lg border border-rule bg-surface p-space-sm space-y-3">
+<div class="flex items-center justify-between border-b border-rule pb-2">
+<h3 class="font-label-lg text-label-lg text-ink">Building C</h3>
+<span class="font-label-md text-label-md text-on-surface-variant">Fleet Depot</span>
+</div>
+<dl class="space-y-2 font-tabular-nums tabular-nums text-body-md">
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Grid Import</dt>
+<dd class="font-semibold text-primary-action" id="bldg-c-grid">9.8 kW</dd>
+</div>
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Solar Gen</dt>
+<dd class="font-semibold text-solar-data" id="bldg-c-solar">12.0 kW</dd>
+</div>
+<div class="flex justify-between">
+<dt class="text-on-surface-variant">Battery</dt>
+<dd class="font-semibold text-secondary-energy" id="bldg-c-batt">+2.5 kW</dd>
+</div>
+<div class="flex justify-between border-t border-rule pt-2">
+<dt class="text-on-surface-variant">EV Charging</dt>
+<dd class="font-semibold text-ink" id="bldg-c-ev">19.4 kW</dd>
+</div>
+</dl>
+</article>
+</div>
+</section>
+<!-- Energy Timeline & Accessible Table -->
+<section aria-labelledby="timeline-heading" class="bg-surface rounded-full border border-rule p-space-md space-y-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-xs border-b border-rule pb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-ink" id="timeline-heading">Energy Timeline</h2>
+<span class="font-label-md text-label-md text-on-surface-variant">24-hour synthetic profile (kW)</span>
+</div>
+<!-- Slider Control -->
+<div class="space-y-2">
+<div class="flex items-center justify-between">
+<label class="font-label-md text-label-md text-ink" for="time-slider">
+                Time interval: 15-minute steps
+              </label>
+<span class="font-label-md text-label-md text-primary-action font-tabular-nums tabular-nums" id="slider-readout">
+                Step 48 / 96 (12:00)
+              </span>
+</div>
+<input class="w-full accent-primary-action cursor-pointer focus:outline-2 focus:outline-primary" id="time-slider" max="95" min="0" type="range" value="48"/>
+<div class="flex justify-between font-label-md text-label-md text-on-surface-variant font-tabular-nums tabular-nums">
+<span>00:00</span>
+<span>06:00</span>
+<span>12:00</span>
+<span>18:00</span>
+<span>23:45</span>
+</div>
+</div>
+<!-- Accessible Tabular Equivalent -->
+<div class="overflow-x-auto border border-rule rounded-lg">
+<table class="w-full text-left border-collapse">
+<caption class="sr-only">Synthetic energy flow values at selected 15-minute intervals</caption>
+<thead class="bg-surface-container-low border-b border-rule font-label-md text-label-md text-ink">
+<tr>
+<th class="px-3 py-2.5" scope="col">Interval</th>
+<th class="px-3 py-2.5 text-right" scope="col">Grid Import (kW)</th>
+<th class="px-3 py-2.5 text-right" scope="col">Solar Gen (kW)</th>
+<th class="px-3 py-2.5 text-right" scope="col">Battery Net (kW)</th>
+<th class="px-3 py-2.5 text-right" scope="col">EV Load (kW)</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-rule font-tabular-nums tabular-nums text-body-md" id="timeline-table-body">
+<tr class="min-h-[40px] hover:bg-surface-container-low">
+<td class="px-3 py-2.5 text-ink">08:00 – 08:15</td>
+<td class="px-3 py-2.5 text-right text-primary-action">48.2 kW</td>
+<td class="px-3 py-2.5 text-right text-solar-data">18.4 kW</td>
+<td class="px-3 py-2.5 text-right text-secondary-energy">-5.0 kW (Discharge)</td>
+<td class="px-3 py-2.5 text-right text-ink">22.0 kW</td>
+</tr>
+<tr class="min-h-[40px] bg-primary-fixed/30 font-semibold">
+<td class="px-3 py-2.5 text-ink">12:00 – 12:15 (Selected)</td>
+<td class="px-3 py-2.5 text-right text-primary-action">40.8 kW</td>
+<td class="px-3 py-2.5 text-right text-solar-data">56.5 kW</td>
+<td class="px-3 py-2.5 text-right text-secondary-energy">+0.7 kW (Charge)</td>
+<td class="px-3 py-2.5 text-right text-ink">45.4 kW</td>
+</tr>
+<tr class="min-h-[40px] hover:bg-surface-container-low">
+<td class="px-3 py-2.5 text-ink">17:30 – 17:45</td>
+<td class="px-3 py-2.5 text-right text-primary-action">62.1 kW</td>
+<td class="px-3 py-2.5 text-right text-solar-data">6.2 kW</td>
+<td class="px-3 py-2.5 text-right text-secondary-energy">-12.0 kW (Discharge)</td>
+<td class="px-3 py-2.5 text-right text-ink">38.6 kW</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</div>
+<!-- Smaller Right Region: Policy Comparison Table -->
+<aside aria-labelledby="comparison-heading" class="lg:col-span-4 bg-surface rounded-full border border-rule p-space-md space-y-space-sm">
+<div class="border-b border-rule pb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-ink" id="comparison-heading">Policy Comparison</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Illustrative 24h synthetic outcomes</p>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<caption class="sr-only">Comparison of charging and dispatch policies</caption>
+<thead class="border-b border-rule font-label-md text-label-md text-ink">
+<tr>
+<th class="py-2 pr-2" scope="col">Metric</th>
+<th class="py-2 px-2 text-right" scope="col">Coordinated</th>
+<th class="py-2 pl-2 text-right" scope="col">Uncontrolled</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-rule font-tabular-nums tabular-nums text-body-md">
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-2 text-on-surface-variant">Grid Import (kWh)</td>
+<td class="py-2.5 px-2 text-right font-semibold text-primary-action">249.56 kWh</td>
+<td class="py-2.5 pl-2 text-right text-ink">318.40 kWh</td>
+</tr>
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-2 text-on-surface-variant">Solar Self-Cons. (%)</td>
+<td class="py-2.5 px-2 text-right font-semibold text-solar-data">78.4 %</td>
+<td class="py-2.5 pl-2 text-right text-ink">52.1 %</td>
+</tr>
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-2 text-on-surface-variant">EVs Ready</td>
+<td class="py-2.5 px-2 text-right font-semibold text-secondary-energy">6 / 6</td>
+<td class="py-2.5 pl-2 text-right text-ink">6 / 6</td>
+</tr>
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-2 text-on-surface-variant">Peak Demand (kW)</td>
+<td class="py-2.5 px-2 text-right font-semibold text-ink">68.2 kW</td>
+<td class="py-2.5 pl-2 text-right text-error">104.5 kW</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="rounded-lg bg-surface-container-low border border-rule p-3 font-label-md text-label-md text-on-surface-variant">
+          Note: All comparison figures are illustrative outputs for the selected synthetic scenario.
+        </div>
+</aside>
+</div>
+<!-- Evidence and Assumptions -->
+<section aria-labelledby="evidence-heading" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter" id="evidence">
+<!-- Model Assumptions -->
+<div class="lg:col-span-5 bg-surface rounded-full border border-rule p-space-md space-y-space-sm" id="assumptions">
+<div class="border-b border-rule pb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-ink" id="evidence-heading">Model Assumptions</h2>
+<p class="font-label-md text-label-md text-on-surface-variant">Explicit scope &amp; boundaries</p>
+</div>
+<ul class="space-y-2.5 list-disc pl-5 font-body-md text-body-md text-on-surface">
+<li>Local synthetic campus</li>
+<li>Independent source datasets are not a measured campus</li>
+<li>Lossless capacity-only network</li>
+<li>Perfect-information optimisation separate from forecast-driven control</li>
+</ul>
+<div class="pt-space-xs border-t border-rule flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex items-center gap-3 font-label-md text-label-md">
+<a class="text-primary-action hover:underline focus:outline-2 focus:outline-primary" href="#assumptions">Methodology Brief</a>
+<span aria-hidden="true" class="text-rule">|</span>
+<a class="text-primary-action hover:underline focus:outline-2 focus:outline-primary" href="#evidence">Dataset Provenance</a>
+</div>
+<button class="inline-flex items-center gap-1.5 rounded-lg border border-rule bg-surface hover:bg-surface-container-low text-ink font-label-md text-label-md px-3 py-1.5 focus:outline-2 focus:outline-primary transition-colors duration-150" id="download-json-btn" type="button">
+<span aria-hidden="true" class="material-symbols-outlined text-[18px]">download</span>
+            Download run JSON
+          </button>
+</div>
+</div>
+<!-- Vehicle Service Table -->
+<div class="lg:col-span-7 bg-surface rounded-full border border-rule p-space-md space-y-space-sm">
+<div class="flex flex-wrap items-center justify-between gap-space-xs border-b border-rule pb-space-xs">
+<h2 class="font-headline-sm text-headline-sm text-ink">Vehicle Service Log</h2>
+<span class="font-label-md text-label-md text-secondary-energy font-tabular-nums tabular-nums">6 / 6 EVs ready (illustrative)</span>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<caption class="sr-only">Synthetic EV charging service status</caption>
+<thead class="border-b border-rule font-label-md text-label-md text-ink">
+<tr>
+<th class="py-2 pr-3" scope="col">EV ID</th>
+<th class="py-2 px-3" scope="col">Target Departure</th>
+<th class="py-2 px-3 text-right" scope="col">Energy Delivered (kWh)</th>
+<th class="py-2 pl-3" scope="col">Status</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-rule font-tabular-nums tabular-nums text-body-md">
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-3 font-semibold text-ink">EV-01 (Bldg A)</td>
+<td class="py-2.5 px-3 text-on-surface-variant">17:00</td>
+<td class="py-2.5 px-3 text-right text-ink">28.4 kWh</td>
+<td class="py-2.5 pl-3 text-secondary-energy font-semibold">Ready (100% target)</td>
+</tr>
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-3 font-semibold text-ink">EV-02 (Bldg A)</td>
+<td class="py-2.5 px-3 text-on-surface-variant">17:30</td>
+<td class="py-2.5 px-3 text-right text-ink">32.0 kWh</td>
+<td class="py-2.5 pl-3 text-secondary-energy font-semibold">Ready (100% target)</td>
+</tr>
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-3 font-semibold text-ink">EV-03 (Bldg B)</td>
+<td class="py-2.5 px-3 text-on-surface-variant">18:00</td>
+<td class="py-2.5 px-3 text-right text-ink">24.6 kWh</td>
+<td class="py-2.5 pl-3 text-secondary-energy font-semibold">Ready (100% target)</td>
+</tr>
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-3 font-semibold text-ink">EV-04 (Bldg B)</td>
+<td class="py-2.5 px-3 text-on-surface-variant">18:00</td>
+<td class="py-2.5 px-3 text-right text-ink">19.8 kWh</td>
+<td class="py-2.5 pl-3 text-secondary-energy font-semibold">Ready (100% target)</td>
+</tr>
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-3 font-semibold text-ink">EV-05 (Bldg C)</td>
+<td class="py-2.5 px-3 text-on-surface-variant">16:30</td>
+<td class="py-2.5 px-3 text-right text-ink">41.2 kWh</td>
+<td class="py-2.5 pl-3 text-secondary-energy font-semibold">Ready (100% target)</td>
+</tr>
+<tr class="min-h-[40px]">
+<td class="py-2.5 pr-3 font-semibold text-ink">EV-06 (Bldg C)</td>
+<td class="py-2.5 px-3 text-on-surface-variant">19:00</td>
+<td class="py-2.5 px-3 text-right text-ink">36.5 kWh</td>
+<td class="py-2.5 pl-3 text-secondary-energy font-semibold">Ready (100% target)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</main>
+<script>
+    (function () {
+      const form = document.getElementById('simulation-form');
+      const scenarioSelect = document.getElementById('scenario-select');
+      const policySelect = document.getElementById('policy-select');
+      const runBtn = document.getElementById('run-btn');
+      const statusText = document.getElementById('status-text');
+      const timeSlider = document.getElementById('time-slider');
+      const sliderReadout = document.getElementById('slider-readout');
+      const intervalLabel = document.getElementById('interval-label');
+      const downloadBtn = document.getElementById('download-json-btn');
+
+      const kpiGridImport = document.getElementById('kpi-grid-import');
+      const kpiSolarPct = document.getElementById('kpi-solar-pct');
+
+      function formatStepTime(step) {
+        const totalMinutes = step * 15;
+        const hours = Math.floor(totalMinutes / 60);
+        const mins = totalMinutes % 60;
+        const nextTotal = totalMinutes + 15;
+        const nHours = Math.floor(nextTotal / 60) % 24;
+        const nMins = nextTotal % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return {
+          start: `${pad(hours)}:${pad(mins)}`,
+          range: `${pad(hours)}:${pad(mins)} – ${pad(nHours)}:${pad(nMins)}`
+        };
+      }
+
+      function updateFlowForStep(step) {
+        const t = formatStepTime(step);
+        sliderReadout.textContent = `Step ${step} / 96 (${t.start})`;
+        intervalLabel.textContent = t.range;
+
+        const solarFactor = Math.max(0, Math.sin(((step - 24) / 48) * Math.PI));
+        const aSolar = (28 * solarFactor).toFixed(1);
+        const bSolar = (16.5 * solarFactor).toFixed(1);
+        const cSolar = (12 * solarFactor).toFixed(1);
+
+        document.getElementById('bldg-a-solar').textContent = `${aSolar} kW`;
+        document.getElementById('bldg-b-solar').textContent = `${bSolar} kW`;
+        document.getElementById('bldg-c-solar').textContent = `${cSolar} kW`;
+
+        const gridBase = 10 + (1 - solarFactor) * 14;
+        document.getElementById('bldg-a-grid').textContent = `${gridBase.toFixed(1)} kW`;
+        document.getElementById('bldg-b-grid').textContent = `${(gridBase * 1.35).toFixed(1)} kW`;
+        document.getElementById('bldg-c-grid').textContent = `${(gridBase * 0.8).toFixed(1)} kW`;
+      }
+
+      timeSlider.addEventListener('input', (e) => {
+        updateFlowForStep(Number(e.target.value));
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        runBtn.disabled = true;
+        statusText.textContent = 'Running synthetic simulation...';
+
+        setTimeout(() => {
+          const scenarioName = scenarioSelect.options[scenarioSelect.selectedIndex].text;
+          const policyName = policySelect.options[policySelect.selectedIndex].text;
+          const policyVal = policySelect.value;
+
+          if (policyVal === 'uncontrolled') {
+            kpiGridImport.textContent = '318.40 kWh';
+            kpiSolarPct.textContent = '52.1 %';
+          } else if (policyVal === 'solar-first') {
+            kpiGridImport.textContent = '264.10 kWh';
+            kpiSolarPct.textContent = '81.2 %';
+          } else {
+            kpiGridImport.textContent = '249.56 kWh';
+            kpiSolarPct.textContent = '78.4 %';
+          }
+
+          statusText.textContent = `Completed: ${scenarioName} (${policyName}) — illustrative results updated.`;
+          runBtn.disabled = false;
+        }, 300);
+      });
+
+      downloadBtn.addEventListener('click', () => {
+        const payload = {
+          project: 'Grid Accord',
+          type: 'synthetic_engineering_demonstration',
+          scenario: scenarioSelect.value,
+          policy: policySelect.value,
+          interval_minutes: 15,
+          illustrative_metrics: {
+            grid_import_kwh: kpiGridImport.textContent,
+            solar_self_consumption_pct: kpiSolarPct.textContent,
+            evs_ready: '6 / 6'
+          }
+        };
+        const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `grid-accord-${scenarioSelect.value}-${policySelect.value}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+    })();
+  </script>
+</body></html>

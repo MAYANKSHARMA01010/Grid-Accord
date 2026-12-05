@@ -1,14 +1,54 @@
-# Frontend
+# Grid Accord dashboard
 
-Reserved for the Next.js / React dashboard. Dependencies and application files
-will be added when implementation begins.
+Next.js / React / TypeScript interface for the existing local research API.
+It shows computed results only after successful API requests.
 
-- `src/app`: routes and layouts.
-- `src/components`: reusable interface components.
-- `src/lib`: API calls and utilities.
-- `src/types`: frontend types aligned with backend schemas.
-- `public`: static assets.
-- `tests`: interaction and integration checks when needed.
+From the repository root, start the backend:
 
-Keep energy modelling in `../engine`, accessed through the backend API. Never
-place credentials or private datasets in browser-delivered code.
+```sh
+.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8011
+```
+
+In another terminal:
+
+```sh
+cd frontend
+npm ci
+npm run dev
+```
+
+Open http://127.0.0.1:3000. For a production-mode local check, use
+`npm run build` followed by `npm start`. `npm run typecheck` checks TypeScript.
+Set `GRID_ACCORD_API_URL` before building/starting Next.js to change the default
+backend URL (`http://127.0.0.1:8011`). The same-origin `/api/v1` proxy avoids
+browser CORS configuration. No credentials are delivered to the browser.
+
+## Workflow
+
+- Choose the reference, early-departure or low-solar synthetic scenario.
+- Run a compatible policy or compare all three sequentially.
+- Inspect interval power using the keyboard-accessible time slider and exact
+  interval table. Building net import/export is to the shared bus, not a
+  measurement of energy from a specific neighbouring building.
+- Compare EV readiness, grid import and terminal battery energy together.
+- Solar-shape scenarios load the four declared 2025 cases from the rolling
+  control report and compare fixed versus rolling forecast-driven control.
+  Solar shapes are scaled measurements; bookings, network and loads remain
+  synthetic, and cross-source clock alignment is unresolved.
+- Download the full displayed run JSON, including scenario inputs and warnings.
+
+Changing scenario clears results. Changing policy preserves the displayed run
+with its policy label until another successful run. Comparisons share the same
+scenario and execute sequentially because the backend accepts one solver at a
+time. Failures are recoverable inline; prior results remain labelled. Refreshing
+clears browser state; the backend's own run storage is also temporary.
+
+## Scope
+
+This is a local demo, without authentication, deployment or operational campus
+control. Perfect-information optimisation is a benchmark, not a forecast result.
+No generated sample values from the Stitch proposal are used in application
+results. The engine remains the authority for physical modelling.
+
+Source Sans 3 is self-hosted through Fontsource. Its SIL Open Font License is
+included at `public/licenses/source-sans-3-OFL.txt`.

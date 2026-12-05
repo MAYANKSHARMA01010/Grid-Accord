@@ -259,3 +259,7 @@ Thumbs.db
 
 # Interrupted dataset downloads and conversions
 /data/datasets/**/*.part
+
+# Local design interview process and generated review captures
+.impeccable/questions/
+.impeccable/review/*.jpg
