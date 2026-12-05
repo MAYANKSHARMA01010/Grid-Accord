@@ -37,7 +37,8 @@ def optimise(s):
     def add(row,lo=-np.inf,hi=np.inf): rows.append(row); lows.append(lo); highs.append(hi)
     def idx(*key): return names[key]
     add({idx('energy',0):1},bat['initial_kwh'],bat['initial_kwh'])
-    add({idx('energy',n):1},bat['initial_kwh'],bat['initial_kwh'])
+    terminal=bat.get('terminal_kwh',bat['initial_kwh'])
+    add({idx('energy',n):1},terminal,terminal)
     service = np.zeros(len(lower))
     for v in vs:
         row = {idx('p',v['id'],t):dt*v['efficiency'] for t in range(n)}
