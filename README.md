@@ -45,8 +45,8 @@ Grid-Accord/
 
 ## Status
 
-The application directories are scaffolded; frontend, backend and scheduling
-models are not implemented yet. Project-ready external Parquet measurements and
+The frontend is scaffolded. The Python simulation, optimisation and forecasting
+prototypes are implemented, with a runnable [FastAPI backend](backend/README.md). Project-ready external Parquet measurements and
 reproducible preparation/validation scripts are available under `data/datasets`
 and `scripts/data`. Install Git LFS and run `git lfs pull` to fetch binary data.
 See the [dataset guide](data/datasets/README.md) for exact scope and licences.
