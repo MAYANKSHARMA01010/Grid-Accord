@@ -3,7 +3,21 @@
 Next.js / React / TypeScript interface for the existing local research API.
 It shows computed results only after successful API requests.
 
-From the repository root, start the backend:
+After installing dependencies, start both services from the repository root:
+
+```sh
+python3 scripts/demo.py
+```
+
+The launcher waits for API and proxy readiness and stops its own services on
+Ctrl+C. If a port is occupied it exits without touching the existing service.
+Choose alternatives with `--api-port 8012 --web-port 3001`.
+Run `python3 scripts/demo.py --smoke` for an isolated startup/check/shutdown cycle.
+This checks HTTP delivery and the real engine through the frontend proxy; it is
+not a browser layout test. To check already running services, run
+`python3 scripts/smoke_demo.py --url http://127.0.0.1:3000`.
+
+For separate terminals, start the backend:
 
 ```sh
 .venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8011
