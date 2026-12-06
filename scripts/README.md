@@ -1,13 +1,34 @@
-# Scripts
+# Script inventory
 
-Reserved for dataset preparation, reproducible experiment runners and developer
-utilities. Document commands and prerequisites alongside implemented scripts.
+Run scripts from the repository root using the installed `.venv`. See
+[setup](../docs/setup.md) for prerequisites.
 
-## Local demo
+| Script | Purpose | Needs full measurement data? | Output |
+| --- | --- | --- | --- |
+| `demo.py` | Start/stop local API and frontend | No | Terminal logs |
+| `smoke_demo.py` | Check a running frontend/API proxy and actual solves | No | Terminal verdict |
+| `check_docs.py` | Validate tracked Markdown local links | No | Terminal diagnostics |
+| `run_optimisation.py` | Compare synthetic benchmark cases | No | Optimisation report |
+| `run_forecasting.py` | Evaluate independent feeder/solar forecasts | Yes | Forecast report and local predictions |
+| `run_rolling_control.py` | Compare fixed and rolling solar control | MPVBench | Rolling report |
+| `data/prepare_datasets.py` | Download/convert approved dataset scope | Downloads sources | Parquet snapshots and manifests |
+| `data/validate_datasets.py` | Verify snapshot hashes, schemas and references | Yes | Validation report |
+| `data/audit_datasets.py` | Profile usable measurements and select inputs | Yes | Quality reports, selection config and audit guide |
 
-`python3 scripts/demo.py` starts the API and Next.js development server on
-loopback only. Dependencies must already be installed. `--smoke` verifies the
-HTTP page, frontend API proxy, reference policies, solar replay controllers,
-bus balance, run retrieval and invalid-input rejection, then stops the services.
-Use `--api-port` and `--web-port` to avoid existing services. The launcher never
-installs dependencies or terminates unrelated processes.
+## Demo lifecycle
+
+`python3 scripts/demo.py` starts loopback services after checking free ports.
+`--smoke` verifies real HTTP delivery and runs policies through the frontend proxy,
+then shuts down. Select ports with `--api-port` and `--web-port`. The launcher
+never installs dependencies or terminates unrelated processes.
+
+Check an existing service with `python3 scripts/smoke_demo.py --url http://127.0.0.1:3000`.
+This checks HTTP/model behaviour, not browser layout or accessibility.
+
+## Data and experiments
+
+Do not rerun preparation to start the app. Dataset preparation can download large
+files and writes snapshots; inspect `--help` and source prerequisites first.
+Forecast and rolling experiments are offline evaluations, not live telemetry.
+Large predictions stay under ignored `data/processed`; compact reports are reviewed
+before committing. See [methods](../docs/README.md) for each experiment protocol.

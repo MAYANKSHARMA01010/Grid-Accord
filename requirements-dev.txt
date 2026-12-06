@@ -1,0 +1,3 @@
+# Full Python contributor environment. Runtime-only installs use backend/requirements.txt.
+-r backend/requirements-dev.txt
+-r scripts/data/requirements.txt

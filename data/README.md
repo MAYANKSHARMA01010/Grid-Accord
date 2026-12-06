@@ -5,7 +5,8 @@
 | `raw/` | Unmodified downloaded measurements | Contents ignored |
 | `interim/` | Temporary cleaning outputs | Contents ignored |
 | `processed/` | Model-ready generated datasets | Contents ignored |
-| `sample/` | Small, explicitly synthetic fixtures | Tracked after review |
+| `datasets/` | Approved Parquet snapshots and provenance | Git LFS measurements, tracked metadata |
+| `reports/` | Compact reproducible evaluation results | Tracked after review |
 
 Project-ready Parquet datasets are tracked under `datasets/` with Git LFS; see
 [datasets/README.md](datasets/README.md) for exact scope and provenance. Keep credentials and identifiable

@@ -1,24 +1,31 @@
 # Energy engine
 
-Framework-independent Python modules under `src/grid_accord`:
+Framework-independent Python modelling code lives under `src/grid_accord`.
+Modules currently run from the repository checkout through experiment scripts
+and backend adapters; no standalone Python package is published.
 
-- `data`: dataset loading, quality checks and preprocessing.
-- `forecasting`: baseline and learned forecasts using information available at prediction time.
-- `optimization`: charging, storage and permitted sharing decisions.
-- `simulation`: time progression, events and physical-state updates.
-- `evaluation`: baseline comparisons, feasibility checks and metrics.
+| Module | Implemented responsibility | Method guide |
+| --- | --- | --- |
+| `simulation/baseline.py` | Independent fixed-budget charging baseline | [Baseline](../docs/simulation-baseline.md) |
+| `simulation/shared_network.py` | Shared bus and charging heuristics | [Shared network](../docs/shared-network.md) |
+| `optimization/scheduler.py` | Perfect-information two-stage MILP | [Optimisation](../docs/optimisation.md) |
+| `forecasting/day_ahead.py` | Lag/calendar forecasts and evaluation | [Forecasting](../docs/forecasting.md) |
+| `simulation/rolling.py` | Fixed versus receding-horizon control | [Rolling control](../docs/rolling-control.md) |
 
-Keep experiments reproducible using versioned scenario configuration, dataset
-provenance and random seeds. Compare equal assets and equivalent battery starting
-and ending energy. Identify hindsight-based schedules separately from forecasts.
+## Run and verify
 
-Package metadata and dependencies will be introduced with the first executable
-engine implementation.
+From the repository root, after installing `requirements-dev.txt`:
 
-## Implemented prototypes
+```sh
+.venv/bin/python -m unittest discover -s engine/tests -v
+.venv/bin/python scripts/run_optimisation.py
+```
 
-The independent baseline and shared-network heuristics are runnable simulations.
-A perfect-information mixed-integer scheduler now provides an optimisation
-benchmark. See [the solver guide](../docs/optimisation.md) for commands, synthetic
-stress scenarios and limitations. This does not yet implement forecasting or an
-operational control service.
+Forecasting and rolling report regeneration additionally require the appropriate
+Git LFS datasets. See [setup](../docs/setup.md) and [script inventory](../scripts/README.md).
+
+Preserve equal physical resources and comparable storage endpoints. Keep
+perfect-information and forecast-driven results distinct. Existing tests check
+physical bounds, energy balances, deadlines and future-information leakage.
+Operational charger control, AC power flow, fairness objectives and live demand
+forecast integration are outside the implemented scope.

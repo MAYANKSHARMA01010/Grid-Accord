@@ -1,84 +1,95 @@
 # Grid Accord
 
-Coordinated energy sharing and EV charging for connected building complexes.
+Grid Accord is a working research prototype for coordinating EV charging, solar
+and stationary storage across electrically connected buildings. A Next.js
+dashboard calls a FastAPI service backed by a Python simulation and optimisation
+engine. Results describe synthetic network scenarios, not a field installation.
 
-Grid Accord will model how buildings can coordinate solar generation, battery
-storage and EV charging while respecting electrical capacity and vehicle departure
-requirements. The initial deliverable is a digital prototype with a simulation
-engine, API and dashboard.
+## Quick start
 
-## Repository structure
+Prerequisites: Python 3.12 or newer, Node.js 22.13 or newer, npm, and Git.
+Use the same pinned dependencies as this repository; see the
+[setup guide](docs/setup.md) for environment details and dataset installation.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+npm --prefix frontend ci
+python3 scripts/demo.py
+```
+
+Open [the local dashboard](http://127.0.0.1:3000). The launcher starts the API on
+127.0.0.1:8011 and the frontend on 127.0.0.1:3000. Ctrl+C stops its services.
+Use `--api-port 8012 --web-port 3001` if a port is occupied.
+
+The demo uses committed scenarios and compact reports. Downloading the full
+measurement collection is **not required** to run it. Dataset audits and forecast
+regeneration require [Git LFS data](data/datasets/README.md).
+
+## Common commands
+
+| Command from repository root | Purpose |
+| --- | --- |
+| `make demo` | Start both local services |
+| `make smoke` | Start, check the HTTP page/API proxy and real engine, then stop |
+| `make check` | Python tests, TypeScript checks, production build and local documentation links |
+| `make test` | Engine and backend tests only |
+| `make docs` | Verify local Markdown links |
+| `make help` | List supported tasks |
+
+`make` is optional; equivalent commands appear in the [setup guide](docs/setup.md).
+
+## Project layout
 
 ```text
 Grid-Accord/
-├── frontend/          # Next.js / React dashboard
-│   ├── src/
-│   │   ├── app/       # Routes and layouts
-│   │   ├── components/ # Reusable UI components
-│   │   ├── lib/       # API client and frontend utilities
-│   │   └── types/     # Frontend data types
-│   ├── public/        # Static assets
-│   └── tests/         # Frontend checks
-├── backend/           # FastAPI application
-│   ├── app/
-│   │   ├── api/v1/    # Versioned HTTP endpoints
-│   │   ├── core/      # Settings and application infrastructure
-│   │   ├── schemas/   # Request and response validation
-│   │   └── services/  # Use cases coordinating the engine
-│   └── tests/         # API and service tests
-├── engine/            # Framework-independent Python modelling code
-│   ├── src/grid_accord/
-│   │   ├── data/      # Loading, cleaning and feature preparation
-│   │   ├── forecasting/
-│   │   ├── optimization/
-│   │   ├── simulation/
-│   │   └── evaluation/
-│   └── tests/         # Model constraints and evaluation checks
-├── configs/scenarios/ # Reproducible scenario definitions
-├── data/              # Versioned Parquet datasets via Git LFS and local working data
-├── notebooks/         # Exploration and experiment notebooks
-├── scripts/           # Data and experiment entry points
-├── docs/              # Architecture and contributor guidance
-├── infra/             # Future container and deployment configuration
-└── submission/        # Written submission, video script and assets
+├── backend/              FastAPI routes, validation, run service and API tests
+├── frontend/             Next.js app, API client, types and self-hosted font licence
+├── engine/               Python forecasts, optimiser, simulations and engine tests
+├── configs/              Versioned scenario assumptions and dataset selection
+├── data/
+│   ├── datasets/         Licensed Parquet snapshots and source manifests via Git LFS
+│   ├── reports/          Compact committed evaluation and quality reports
+│   ├── raw/              Ignored source downloads
+│   ├── interim/          Ignored temporary transformations
+│   └── processed/        Ignored regenerated predictions
+├── scripts/              Demo lifecycle, experiment runners and dataset utilities
+├── docs/                 Setup, architecture, model methods and troubleshooting
+├── submission/           Submission draft, video script and release checklist
+├── .impeccable/          Development-only design decisions and review records
+├── .stitch/              Development-only design proposal and metadata
+├── Makefile              Root-level development commands
+├── requirements-dev.txt  Combined Python development dependencies
+├── PRODUCT.md            Confirmed purpose, users and modelling constraints
+└── DESIGN.md             Implemented visual tokens and component guidance
 ```
 
-## Status
+See [repository conventions](docs/repository.md) for file ownership and storage
+rules. Design reference files are not served by the application.
 
-The [dashboard](frontend/README.md) runs scenarios and displays API-computed building flows, vehicle service and policy comparisons. The Python simulation, optimisation and forecasting
-prototypes are implemented, with a runnable [FastAPI backend](backend/README.md). Project-ready external Parquet measurements and
-reproducible preparation/validation scripts are available under `data/datasets`
-and `scripts/data`. Install Git LFS and run `git lfs pull` to fetch binary data.
-See the [dataset guide](data/datasets/README.md) for exact scope and licences.
+## Documentation
 
-Empty directories are tracked with `.gitkeep` files; remove a placeholder when
-adding files to its directory.
+Start with the [documentation index](docs/README.md), then:
 
-## Implementation direction
+- [Setup and checks](docs/setup.md)
+- [Implemented architecture](docs/architecture.md)
+- [API contract](backend/README.md) and [dashboard workflow](frontend/README.md)
+- [Engine methods](engine/README.md) and [data provenance](docs/datasets.md)
+- [Troubleshooting](docs/troubleshooting.md)
+- [Contributing](CONTRIBUTING.md)
+- [Submission materials](submission/README.md)
 
-- Frontend: Next.js / React with TypeScript.
-- Backend: Python / FastAPI.
-- Engine: Python modules independent of the web framework.
-- Configuration: explicit scenario assumptions and dataset versions.
+## Model scope
 
-The frontend calls the backend. Backend services invoke the engine; modelling
-logic should not be duplicated in API handlers or frontend components. See
-[architecture](docs/architecture.md), [contributing](CONTRIBUTING.md) and the
-[data policy](data/README.md).
-
-## First milestones
-
-1. Completed: [dataset audit](docs/data-audit.md), quality reports and forecasting splits.
-2. Completed: three-building synthetic network and EV request schema.
-3. Completed: baseline, constrained optimisation and rolling forecast control.
-4. Completed: local FastAPI endpoints and an interactive dashboard.
-5. Completed: policy comparisons, including mixed results and explicit limitations.
-
-The campus network is a simulated scenario, not a verified installation at
-Garching or a Max Planck institute. Measured data, estimates and simulated inputs
-must remain distinguishable.
+The network is a lossless shared bus with capacity limits, not an AC power-flow
+or protection study. Vehicle and stationary battery conversion losses are
+modelled. Independent datasets are not a measured campus. Perfect-information
+optimisation and forecast-driven control are reported separately. Evaluation
+includes service improvements, small energy reductions and regressions; no
+annual savings or deployment safety guarantee is established.
 
 ## Licence
 
-Application source code is covered by [MIT](LICENSE). External datasets and
-third-party assets retain their respective licences and attribution requirements.
+Application source is [MIT licensed](LICENSE). External data and font assets
+retain their own licences. See [dataset attribution](data/datasets/ATTRIBUTION.md)
+and the [font licence](frontend/public/licenses/source-sans-3-OFL.txt).

@@ -16,7 +16,7 @@ Run building energy and EV charging scenarios, inspect energy flows, and compare
 
 ## Operating Context
 
-A local browser dashboard connects to the existing FastAPI service and Python simulation engine. The frontend scaffold specifies Next.js and React.
+A local browser dashboard connects to the existing FastAPI service and Python simulation engine. The frontend uses Next.js and React.
 
 ## Capabilities and Constraints
 

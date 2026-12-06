@@ -56,5 +56,6 @@ selection, per-vehicle shortfalls, safety reductions and battery endpoints.
 Tests cover execution energy balance, reserve protection, deadline cutoffs and
 invariance of the first action to changes in unseen future actual solar.
 
-Next: expose the engine through an API, broaden evaluation, and address realistic
-telemetry availability, forecast updates, fairness and robust control.
+The engine is now exposed through the API and dashboard. Remaining work includes
+broader evaluation, realistic telemetry availability, forecast updates, fairness
+and robust control.

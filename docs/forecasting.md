@@ -58,5 +58,6 @@ All test predictions are regenerated locally under the ignored
 
 These are retrospective standalone forecasts, not live campus predictions,
 charging savings or results of forecast-based optimisation. The solar clock must
-be resolved before any UTC cross-source replay. Next: use a validation-selected
-forecast in rolling control and measure realised service under forecast errors.
+be resolved before any UTC cross-source replay. A validation-selected
+solar forecast is now used in the separate [rolling-control experiment](rolling-control.md),
+which measures realised service under forecast errors.

@@ -52,5 +52,6 @@ import budgets are a baseline control policy, not different physical branches.
 The optimiser can coordinate capacity across that same network. No arbitrary
 transmission routes or delivery of individual electrons are claimed.
 
-Next: forecast-based rolling control and stress evaluation with realistic input
-availability, followed by fairness objectives and a user interface.
+Forecast-based rolling control and a dashboard are now implemented separately.
+Remaining work includes broader stress evaluation, realistic input availability
+and fairness objectives.

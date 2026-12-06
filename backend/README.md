@@ -4,10 +4,10 @@ Run from the repository root:
 
 ```sh
 .venv/bin/python -m pip install -r backend/requirements-dev.txt
-.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8000
+.venv/bin/python -m uvicorn backend.app.main:app --host 127.0.0.1 --port 8011
 ```
 
-Interactive API documentation: http://127.0.0.1:8000/docs
+Interactive API documentation: http://127.0.0.1:8011/docs
 
 ## Endpoints
 
