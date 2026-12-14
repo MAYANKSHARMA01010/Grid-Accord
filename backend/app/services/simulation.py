@@ -1,6 +1,8 @@
 """Local engine adapters and bounded in-memory run storage."""
 import importlib.util
 import json
+import os
+import copy
 from pathlib import Path
 from threading import Lock
 from uuid import uuid4
@@ -19,12 +21,33 @@ ENGINES={'baseline':load('baseline','engine/src/grid_accord/simulation/baseline.
          'rolling':load('rolling','engine/src/grid_accord/simulation/rolling.py')}
 
 class BusyError(Exception):pass
+class RateLimitError(Exception):pass
 
 class RunService:
-    def __init__(self):self.execution=Lock();self.storage_lock=Lock();self.runs=OrderedDict()
+    def __init__(self):
+        self.execution=Lock();self.storage_lock=Lock();self.runs=OrderedDict();self.cache={}
+        self.demo = os.environ.get('GRID_ACCORD_DEMO_MODE') == '1'
+        self.store = None
+        if os.environ.get('DATABASE_URL'):
+            from backend.app.services.storage import PostgresRunStore
+            self.store = PostgresRunStore(os.environ['DATABASE_URL'])
+        self.guard = None
+        if self.demo:
+            from backend.app.services.demo import DemoGuard
+            self.guard = DemoGuard(ROOT)
     def run(self,request):
+        if self.guard:
+            self.guard.validate(request)
+            if not self.guard.allow():raise RateLimitError('Public demo request limit reached. Retry in one minute.')
+        key=json.dumps(request.model_dump(),sort_keys=True)
         if not self.execution.acquire(blocking=False):raise BusyError('Another simulation is running')
         try:
+            if self.demo and key in self.cache:
+                record=copy.deepcopy(self.cache[key])
+                record['id']=str(uuid4())
+                record['warnings'].append('Reused a computed result for identical published inputs.')
+                self.save(record)
+                return record
             scenario=request.scenario.model_dump() if request.scenario else json.loads((ROOT/'configs/scenarios'/SCENARIOS[request.scenario_id]).read_text())
             if request.policy!='baseline':scenario=Scenario.model_validate(scenario).model_dump()
             if request.policy in ('rolling','fixed'):
@@ -40,10 +63,15 @@ class RunService:
                     'warnings':['Synthetic network; not field-validated.', 'Lossless branch-capacity model; no voltage or protection guarantees.'], 'result':result}
             if request.policy=='optimised':record['warnings'].append('Perfect-information benchmark, not forecast-driven performance.')
             if request.policy in ('rolling','fixed'):record['warnings'].append('Execution assumes ideal interval-average PV feedback; solar clock alignment unresolved.')
-            with self.storage_lock:
-                self.runs[record['id']]=record
-                while len(self.runs)>20:self.runs.popitem(last=False)
+            if self.demo:self.cache[key]=copy.deepcopy(record)
+            self.save(record)
             return record
         finally:self.execution.release()
+    def save(self,record):
+        if self.store:self.store.put(record)
+        with self.storage_lock:
+            self.runs[record['id']]=record
+            while len(self.runs)>20:self.runs.popitem(last=False)
     def get(self,run_id):
-        with self.storage_lock:return self.runs.get(run_id)
+        with self.storage_lock:record=self.runs.get(run_id)
+        return record if record is not None else self.store.get(run_id) if self.store else None

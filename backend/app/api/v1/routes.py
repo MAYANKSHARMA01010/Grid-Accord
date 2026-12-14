@@ -1,12 +1,12 @@
 import json
 from fastapi import APIRouter, HTTPException, Request
 from backend.app.schemas.simulation import RunRequest
-from backend.app.services.simulation import ROOT,SCENARIOS,REPORTS,BusyError
+from backend.app.services.simulation import ROOT,SCENARIOS,REPORTS,BusyError,RateLimitError
 
 router=APIRouter()
 
 @router.get('/health')
-def health():return {'status':'ok','mode':'local research prototype'}
+def health(request:Request):return {'status':'ok','mode':'published-scenario demo' if request.app.state.runs.demo else 'local research prototype','storage':'postgres' if request.app.state.runs.store else 'memory'}
 
 @router.get('/scenarios')
 def scenarios():
@@ -15,6 +15,7 @@ def scenarios():
 @router.post('/runs',status_code=201)
 def run(payload:RunRequest,request:Request):
     try:return request.app.state.runs.run(payload)
+    except RateLimitError as exc:raise HTTPException(429,str(exc),headers={'Retry-After':'60'}) from exc
     except BusyError as exc:raise HTTPException(409,str(exc)) from exc
     except ValueError as exc:raise HTTPException(422,str(exc)) from exc
 

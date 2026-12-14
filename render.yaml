@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: grid-accord-api
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/v1/health
+    envVars:
+      - key: GRID_ACCORD_DEMO_MODE
+        value: "1"
+      - key: DATABASE_URL
+        sync: false

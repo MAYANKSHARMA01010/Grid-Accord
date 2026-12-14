@@ -1,0 +1,14 @@
+*
+!Dockerfile
+!backend/
+!backend/app/**
+!backend/requirements.txt
+!engine/
+!engine/requirements.txt
+!engine/src/**
+!configs/
+!configs/scenarios/**
+!data/
+!data/reports/**
+**/__pycache__
+**/*.pyc
