@@ -1,39 +1,47 @@
 # Grid Accord submission release checklist
 
-## Package
+## Verified hosted demo — 14 December 2026
 
-- [ ] Confirm exact challenge, eligibility, deadline and official form requirements.
-- [ ] Fit written-submission.md to the required fields and length; remove team preparation notes.
+- [x] Vercel dashboard and same-origin Render API proxy deployed.
+- [x] Render health reports published-scenario demo mode and Postgres storage.
+- [x] Neon `grid_accord_runs` table contains synthetic results.
+- [x] Hugging Face static mirror loads the Vercel dashboard.
+- [x] Public inputs restricted to published cases; custom inputs return 422.
+- [x] Live smoke check covers three policies, fixed/rolling replay, retrieval and energy balance.
+- [x] Backend tests cover the shared 40-request/minute limit, caching and allowlisting.
+
+See [deployment evidence and limits](../docs/deployment.md). The API allows one
+solve at a time; its limiter and cache are process-local. Persistence is bounded
+to the latest 200 completed records. This is a research demo with no equipment
+control or per-user authentication. All selected plans are free.
+
+## Team packaging still to confirm
+
+- [ ] Confirm exact challenge, eligibility, deadline and current organiser form requirements.
+- [ ] Fit the written draft to the actual fields and length; remove preparation notes.
 - [ ] Confirm team names, roles and consent for public contact details.
-- [ ] Record and rehearse video-script.md; verify actual runtime and audio.
-- [ ] Upload video and check judge access in a signed-out session.
-- [ ] Include repository link and dataset attribution.
-- [ ] Run `python3 scripts/demo.py --smoke`; retain the result with the release commit.
-- [ ] Check submitted links from another device; keep a local video backup.
+- [ ] Record the five-minute video with English subtitles, including English narration.
+- [ ] Check the final MP4 duration, audio, subtitles and judge access.
+- [ ] Include required team photograph and team member details.
+- [ ] Include repository, live dashboard and dataset attribution links.
+- [ ] Verify all submitted links from another device immediately before submission.
+- [ ] Retain a local video and downloaded run JSON as presentation fallbacks.
+- [ ] Verify the organiser's final submission acknowledgement.
 
-## Deployment decision
+The previously supplied form screenshot required a five-minute MP4 with English
+subtitles and accompanying text. Recheck the actual form for final limits and
+requirements. A draft or deployed project does not establish submission acceptance.
 
-For the current submission, prioritise a reliable local recording and the public
-repository. A hosted read-only results preview is useful when judges need a
-clickable link. Public live optimisation should wait until deployment controls
-are implemented and tested. The current API has no authentication, persistent
-job storage or production resource controls; arbitrary validated scenarios can
-still cause substantial computation.
+## Before another release
 
-Recommended release order:
+Run `python3 scripts/check_docs.py` for documentation changes. For application
+changes, run the relevant checks and the hosted smoke test after deployment:
 
-1. Record the verified local demo and preserve its commit.
-2. If a public preview is needed, serve a snapshot of declared report results and
-   label it as a precomputed preview. Implementing this mode is separate work;
-   the current dashboard expects the live backend.
-3. For live hosted runs, add authenticated or tightly bounded demo access,
-   request throttling, solver/job limits, bounded queues and process-level
-   resource isolation. Keep the single-worker storage/locking assumption or
-   replace it with shared job storage. Add deployment health checks and logs.
-4. Use HTTPS and a same-origin API proxy; keep datasets and credentials out of
-   public frontend assets. Deploy only the data/reports and engine inputs needed
-   by the demo, rather than uploading the full LFS dataset collection.
-5. Test cold startup, failure recovery, concurrent requests and the video fallback
-   on the actual host before distributing the link.
+```sh
+python3 scripts/smoke_demo.py --url https://grid-accord.vercel.app
+```
 
-No hosting provider, paid plan or public deployment has been selected or enabled.
+Check startup and failure recovery on the actual host. Free Render cold starts
+may take 50 seconds or more; keep the local recording ready. Do not expand to
+arbitrary public solves or multiple workers without revisiting resource limits,
+shared coordination, authentication and isolation.

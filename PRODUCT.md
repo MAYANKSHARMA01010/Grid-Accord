@@ -16,7 +16,7 @@ Run building energy and EV charging scenarios, inspect energy flows, and compare
 
 ## Operating Context
 
-A local browser dashboard connects to the existing FastAPI service and Python simulation engine. The frontend uses Next.js and React.
+A Next.js/React dashboard runs locally or on Vercel and connects through a same-origin proxy to FastAPI and the Python engine. The hosted API runs on Render, saves synthetic run records in Neon Postgres and permits only published scenarios. A Hugging Face static Space mirrors the Vercel dashboard; it supplies no separate compute.
 
 ## Capabilities and Constraints
 

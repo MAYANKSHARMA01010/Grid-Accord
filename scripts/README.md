@@ -23,7 +23,9 @@ then shuts down. Select ports with `--api-port` and `--web-port`. The launcher
 never installs dependencies or terminates unrelated processes.
 
 Check an existing service with `python3 scripts/smoke_demo.py --url http://127.0.0.1:3000`.
-This checks HTTP/model behaviour, not browser layout or accessibility.
+For the hosted stack, use `python3 scripts/smoke_demo.py --url https://grid-accord.vercel.app`.
+This executes real public runs and writes synthetic records; allow a free-host
+cold start. It checks HTTP/model behaviour, not browser layout or accessibility.
 
 ## Data and experiments
 

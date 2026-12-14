@@ -2,6 +2,8 @@
 
 ## Getting started
 
+- [Judge and presenter guide](demo-guide.md): live links, walkthrough and honest result interpretation.
+
 - [Setup](setup.md): prerequisites, lightweight demo, full data setup and checks.
 - [Repository conventions](repository.md): directory responsibilities and storage rules.
 - [Troubleshooting](troubleshooting.md): ports, imports, Git LFS and simulation failures.

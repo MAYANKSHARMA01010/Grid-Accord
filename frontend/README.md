@@ -1,6 +1,10 @@
 # Grid Accord dashboard
 
-Next.js / React / TypeScript interface for the existing local research API.
+Next.js / React / TypeScript interface for the research API, available locally and as a hosted demo.
+
+Live dashboard: https://grid-accord.vercel.app
+
+Hosting, API and mirror details: [deployment guide](../docs/deployment.md).
 It shows computed results only after successful API requests.
 
 After installing dependencies, start both services from the repository root:
@@ -55,12 +59,15 @@ Changing scenario clears results. Changing policy preserves the displayed run
 with its policy label until another successful run. Comparisons share the same
 scenario and execute sequentially because the backend accepts one solver at a
 time. Failures are recoverable inline; prior results remain labelled. Refreshing
-clears browser state; the backend's own run storage is also temporary.
+clears browser state. Local backend storage is temporary unless Postgres is
+configured; the hosted backend retains the latest 200 records. Saved records do
+not automatically restore browser state or provide private user history.
 
 ## Scope
 
-This is a local demo, without authentication, deployment or operational campus
-control. Perfect-information optimisation is a benchmark, not a forecast result.
+The public demo permits published scenarios only, with a request limit and one
+concurrent solve. Free Render cold starts can take 50 seconds or more. There is
+no per-user authentication or operational campus control. Perfect-information optimisation is a benchmark, not a forecast result.
 No generated sample values from the Stitch proposal are used in application
 results. The engine remains the authority for physical modelling.
 

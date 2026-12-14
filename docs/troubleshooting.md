@@ -1,5 +1,20 @@
 # Troubleshooting
 
+## Hosted demo takes time to load
+
+The free Render instance sleeps when idle; its first request can take 50 seconds
+or more. Wait for startup, then use Retry if needed. Check the
+[API health endpoint](https://grid-accord-api.onrender.com/api/v1/health); the
+expected hosted response includes `status: ok` and `storage: postgres`.
+The [Vercel dashboard](https://grid-accord.vercel.app) is the primary link if
+the Hugging Face iframe is blocked.
+
+## Public request is rejected
+
+HTTP 422 can mean an input differs from the exact published scenarios. Use local
+research mode for custom experiments. HTTP 429 means the shared instance has
+received 40 run requests in a minute; wait a minute before retrying.
+
 ## An API or frontend port is occupied
 
 Choose free ports using `python3 scripts/demo.py --api-port 8012 --web-port 3001`.
@@ -51,8 +66,16 @@ grid imports. The July solar case also has a small regression at equal service.
 These outcomes are part of the evaluation, not a frontend failure. See
 [rolling-control methods](rolling-control.md).
 
-## Can this control real chargers or be exposed publicly?
+## Run record is missing
 
-The prototype does not implement physical equipment control. Public solver access
-also needs authentication, request/job limits and resource isolation. See the
-[release checklist](../submission/release-checklist.md) before choosing hosting.
+The hosted database retains the latest 200 records; memory-only local runs retain
+20 and reset on restart. Download important run JSON before retention evicts it.
+A database connection error needs investigation in Render logs and Neon; keep the
+server-only connection secret configured. Neon pooled connections require the
+statement timeout to be set inside a transaction, as implemented by the adapter.
+
+## Can this control real chargers?
+
+No equipment interface is implemented. The bounded public demo demonstrates
+software simulations, not a certified campus controller. See
+[deployment limitations](deployment.md) before extending public access.

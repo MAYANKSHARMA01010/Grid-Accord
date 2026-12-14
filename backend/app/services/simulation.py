@@ -1,4 +1,4 @@
-"""Local engine adapters and bounded in-memory run storage."""
+"""Engine adapters, bounded demo execution and optional durable run storage."""
 import importlib.util
 import json
 import os

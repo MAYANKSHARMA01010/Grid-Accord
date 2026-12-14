@@ -4,6 +4,13 @@ Run commands from the repository root unless a command explicitly changes direct
 The local workflow is tested on macOS. Scripts use `.venv/bin/python`, so Windows
 users need a Unix-like environment such as WSL or must adapt the interpreter path.
 
+## Use the hosted demo
+
+Open [Grid Accord](https://grid-accord.vercel.app) without installing anything.
+Choose a scenario and run a policy or comparison. The first request may take
+50 seconds or more while the free backend wakes up. See [deployment](deployment.md)
+for service links, environment variables, persistence and limits.
+
 ## Prerequisites
 
 Use Python 3.12+ and Node.js 22.13+ with npm. Versions used for recent verification
@@ -69,6 +76,15 @@ npm --prefix frontend run typecheck
 The smoke test starts real services, checks dashboard HTML and runs the engine
 through the frontend proxy, then stops both. It does not replace browser checks
 for changed UI. Use free ports for an isolated check alongside an existing demo.
+
+## Backend modes and storage
+
+Without `GRID_ACCORD_DEMO_MODE=1`, the local API accepts custom validated
+scenarios. Hosted deployments must enable the flag to restrict inputs to the
+published cases. Set `DATABASE_URL` in the backend environment to enable Postgres
+persistence; omit it for memory-only local runs. The API does not automatically
+load `backend/.env.example`; configure the process environment or provider secrets.
+Never put the database URL in frontend environment variables.
 
 ## Full measurement data
 

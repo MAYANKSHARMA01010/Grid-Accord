@@ -10,7 +10,7 @@
   or a trained model. Docker hosting was marked paid on the account, so it was
   not enabled.
 
-The user requested these four services. Use free instances only. No measurement
+The deployed stack uses free plans on all four services. No measurement
 collection needs to be uploaded to run the demo; Docker copies compact committed
 reports, scenarios and engine source only.
 
@@ -79,3 +79,25 @@ All selected hosting plans are free. Hugging Face provides no separate compute
 or trained model here. Free Render cold starts can delay the first request by
 50 seconds or more. These checks establish a working hosted research demo,
 not physical equipment operation or guaranteed availability.
+
+
+## Release and recovery
+
+Vercel and Render are connected to the repository's `main` branch and can
+automatically deploy new commits. Inspect provider build and runtime logs when a
+release fails. Keep the last working commit available; redeploy a known working
+commit through the provider rather than rewriting repository history.
+
+After backend changes, verify the direct health endpoint and then run the smoke
+script against Vercel. Confirm `storage=postgres` before claiming persistence.
+A local test does not prove cloud connectivity. Keep `DATABASE_URL` in Render's
+secret environment and use the pooled Neon connection supported by the adapter.
+Do not place secrets in GitHub metadata, screenshots, frontend variables or Space
+files. Database errors should be corrected in the provider configuration/logs,
+not hidden by silently switching hosted storage to memory.
+
+The Hugging Face mirror is maintained separately: upload the files from
+`deployment/huggingface` to the Space when its wrapper or metadata changes.
+A GitHub push alone does not synchronise those files. Root Dockerfile and
+`render.yaml` provide an alternative deployment recipe; the live Render service
+uses native Python. The Docker image has not been build-verified in this session.

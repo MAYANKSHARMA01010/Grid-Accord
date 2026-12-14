@@ -1,4 +1,4 @@
-"""Local-only research API. Run from repo root with uvicorn backend.app.main:app."""
+"""Research API with local and bounded hosted-demo modes. Run from repo root with uvicorn backend.app.main:app."""
 from fastapi import FastAPI
 from backend.app.api.v1.routes import router
 from backend.app.services.simulation import RunService

@@ -56,7 +56,9 @@ Standalone ridge forecasts improve held-out feeder MAE by approximately 11–17%
 
 The prototype makes resource sharing, forecast errors and vehicle service inspectable in one reproducible workflow. It compares policies on the same physical assets and exposes per-vehicle shortfalls instead of claiming savings from aggregate energy alone. These are implemented capabilities, not a claim of research novelty over all prior work.
 
-The local prototype includes a reproducible startup command, an HTTP smoke check through the frontend proxy, and engine/API tests. It can demonstrate the mechanism without physical charging hardware. Field use would require site engineering, telemetry integration and equipment interfaces.
+The prototype is hosted on Vercel with a Render API and Neon run persistence;
+a Hugging Face static Space mirrors the dashboard. Hosted inputs are restricted
+to published cases. The local workflow includes a reproducible startup command, an HTTP smoke check through the frontend proxy, and engine/API tests. It can demonstrate the mechanism without physical charging hardware. Field use would require site engineering, telemetry integration and equipment interfaces.
 
 ## Limitations and next steps
 
@@ -66,7 +68,14 @@ Next steps are broader seasonal evaluation, confirmed timestamp alignment, reali
 
 ## Project access and evidence
 
-Repository: https://github.com/MAYANKSHARMA01010/Grid-Accord
+- [Live dashboard](https://grid-accord.vercel.app)
+- [Repository](https://github.com/MAYANKSHARMA01010/Grid-Accord)
+- [API documentation](https://grid-accord-api.onrender.com/docs)
+- [Hugging Face mirror](https://huggingface.co/spaces/Manku69/grid-accord)
+- [Judge walkthrough](../docs/demo-guide.md)
+
+Free backend startup may take 50 seconds or more. A final recorded video link
+must be supplied by the team; this repository currently provides its script.
 
 - Dataset scope and attribution: `data/datasets/README.md`, `data/datasets/ATTRIBUTION.md`.
 - Methods: `docs/forecasting.md`, `docs/optimisation.md`, `docs/rolling-control.md`.
@@ -75,4 +84,4 @@ Repository: https://github.com/MAYANKSHARMA01010/Grid-Accord
 
 ## Team preparation notes
 
-Remove this section before pasting into the submission form. Add the exact challenge title, team details, video URL and optional deployed preview URL. Confirm official eligibility, required fields, word/file limits, video duration and submission deadline against the actual organiser form. This repository does not contain verified official submission rules; the draft must be fitted to that form before submission.
+Remove this section before pasting into the submission form. Add the exact challenge title, team details, video URL and the live dashboard URL. Confirm official eligibility, required fields, word/file limits, video duration and submission deadline against the actual organiser form. This repository does not contain verified official submission rules; the draft must be fitted to that form before submission.

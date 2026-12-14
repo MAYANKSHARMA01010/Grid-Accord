@@ -20,6 +20,8 @@ adding a current runtime benefit.
 | `data/datasets` | Licensed snapshots, manifests and attribution | Transient training outputs |
 | `data/reports` | Compact reviewed experiment evidence | Arbitrary user run history |
 | `docs` | Setup, architecture and methodology | Private credentials |
+| `deployment/huggingface` | Static Space metadata and dashboard iframe | Independent compute or private configuration |
+| `Dockerfile`, `render.yaml` | Alternative container deployment recipe | Proof of a tested container build |
 | `submission` | Draft narrative, recording script and release checks | Unverified organiser rules |
 
 The engine currently loads some modules through repository-relative adapters.

@@ -7,7 +7,8 @@ engine. Results describe synthetic network scenarios, not a field installation.
 
 ## Hosted demo
 
-Open [Grid Accord](https://grid-accord.vercel.app). The API runs on Render,
+Open [Grid Accord](https://grid-accord.vercel.app) or follow the
+[judge walkthrough](docs/demo-guide.md). The API runs on Render,
 synthetic run records persist in Neon, and a [Hugging Face Space](https://huggingface.co/spaces/Manku69/grid-accord)
 mirrors the dashboard. Free backend cold starts may take 50 seconds or more.
 See [deployment details and verification](docs/deployment.md).

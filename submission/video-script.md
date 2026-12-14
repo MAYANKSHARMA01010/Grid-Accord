@@ -57,3 +57,13 @@ Target duration: 5:00 including transitions. Rehearse once and trim spoken wordi
 ## Recording fallbacks
 
 If a solve fails during recording, show the retry message honestly and restart the take after checking the backend. Keep a backup recording of a successful run. Do not replace computed results with invented readings. A public deployment is optional unless the official form requires it; the recording can demonstrate the local working application.
+
+
+## Hosted recording access
+
+Open [the live dashboard](https://grid-accord.vercel.app) before recording and
+allow the Render backend to wake up. The [Hugging Face Space](https://huggingface.co/spaces/Manku69/grid-accord)
+is a mirror of the same application. Follow the [judge guide](../docs/demo-guide.md)
+for exact comparison steps. Record English subtitles even with English narration,
+as required by the supplied form screenshot. The final MP4 and accessible video
+link still need to be produced and verified by the team.
