@@ -5,6 +5,13 @@ and stationary storage across electrically connected buildings. A Next.js
 dashboard calls a FastAPI service backed by a Python simulation and optimisation
 engine. Results describe synthetic network scenarios, not a field installation.
 
+## Hosted demo
+
+Open [Grid Accord](https://grid-accord.vercel.app). The API runs on Render,
+synthetic run records persist in Neon, and a [Hugging Face Space](https://huggingface.co/spaces/Manku69/grid-accord)
+mirrors the dashboard. Free backend cold starts may take 50 seconds or more.
+See [deployment details and verification](docs/deployment.md).
+
 ## Quick start
 
 Prerequisites: Python 3.12 or newer, Node.js 22.13 or newer, npm, and Git.
@@ -53,6 +60,7 @@ Grid-Accord/
 │   ├── raw/              Ignored source downloads
 │   ├── interim/          Ignored temporary transformations
 │   └── processed/        Ignored regenerated predictions
+├── deployment/           Hugging Face static mirror configuration
 ├── scripts/              Demo lifecycle, experiment runners and dataset utilities
 ├── docs/                 Setup, architecture, model methods and troubleshooting
 ├── submission/           Submission draft, video script and release checklist

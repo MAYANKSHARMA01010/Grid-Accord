@@ -5,9 +5,10 @@
 - Vercel runs the existing Next.js app with root directory `frontend`.
 - Render runs the FastAPI backend from the repository root, one worker.
 - Neon stores bounded synthetic run records in Postgres when DATABASE_URL is set.
-- A Hugging Face Docker Space can run the same published-scenario API as a second
-  demonstration endpoint. It is not a trained language model or a production
-  failover system.
+- A free Hugging Face static Space embeds the same Vercel dashboard using
+  `deployment/huggingface`. It is a presentation mirror, not independent compute
+  or a trained model. Docker hosting was marked paid on the account, so it was
+  not enabled.
 
 The user requested these four services. Use free instances only. No measurement
 collection needs to be uploaded to run the demo; Docker copies compact committed
@@ -50,13 +51,31 @@ The limiter/cache are process-local; run one worker. This is bounded hobby-demo
 protection, not a substitute for a production gateway or distributed job service.
 Local research mode remains available without the flag.
 
-Free hosting can sleep, cold-start and exhaust shared quotas. An independent
-Space can also sleep. Do not promise availability or silently enable paid tiers.
+Free hosting can sleep, cold-start and exhaust shared quotas. Do not promise availability or silently enable paid tiers.
 Verify actual service URLs, health/storage state, the three reference policies,
 forecast replay and custom-input rejection after release. Keep a recording as a
 presentation fallback.
 
 ## Operational status
 
-Provider URLs and deployment verification will be recorded after successful
-provisioning. Configuration files alone do not establish a live deployment.
+Verified on 14 December 2026:
+
+| Service | Address | Role |
+| --- | --- | --- |
+| Vercel | https://grid-accord.vercel.app | Public Next.js dashboard and API proxy |
+| Render | https://grid-accord-api.onrender.com/docs | FastAPI service and API reference |
+| Hugging Face | https://huggingface.co/spaces/Manku69/grid-accord | Static presentation mirror of Vercel |
+| Neon | Project `grid-accord`, production branch, database `neondb` | Server-only Postgres run storage |
+
+The deployed API reported `status=ok`, `storage=postgres`, and published-scenario
+demo mode. `scripts/smoke_demo.py --url https://grid-accord.vercel.app` passed:
+HTML/proxy, three reference policies, fixed/rolling replay, energy balance,
+battery endpoint, run retrieval and invalid policy rejection. Custom scenario
+inputs returned 422. The browser comparison completed with all three policies
+serving 6/6 vehicles; reference grid imports were 249.56, 249.56 and 248.00 kWh.
+Neon's table editor showed saved records in `public.grid_accord_runs`.
+
+All selected hosting plans are free. Hugging Face provides no separate compute
+or trained model here. Free Render cold starts can delay the first request by
+50 seconds or more. These checks establish a working hosted research demo,
+not physical equipment operation or guaranteed availability.

@@ -11,6 +11,7 @@
 ## Application
 
 - [Backend API](../backend/README.md): endpoints, policies, bounds and execution limits.
+- [Hosted deployment](deployment.md): Vercel, Render, Neon and the Hugging Face mirror.
 - [Frontend](../frontend/README.md): startup, interactions and result interpretation.
 - [Engine](../engine/README.md): module inventory and experiment entry points.
 - [Scenarios](../configs/README.md): physical assumptions and configuration ownership.

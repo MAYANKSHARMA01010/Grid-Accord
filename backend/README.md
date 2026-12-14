@@ -16,7 +16,7 @@ Interactive API documentation: http://127.0.0.1:8011/docs
 | GET | `/api/v1/health` | Process health, not a dataset/model readiness guarantee |
 | GET | `/api/v1/scenarios` | Two built-in synthetic scenarios |
 | POST | `/api/v1/runs` | Execute a validated engine request synchronously |
-| GET | `/api/v1/runs/{id}` | Retrieve a recent in-memory result |
+| GET | `/api/v1/runs/{id}` | Retrieve a retained result (memory or configured Postgres) |
 | GET | `/api/v1/reports` | List committed experiment reports |
 | GET | `/api/v1/reports/{id}` | Read one allowlisted report |
 
@@ -47,13 +47,17 @@ individual power/energy inputs are bounded at 1,000,000. These are API limits,
 not certified electrical design limits. Input errors return 422, unknown results
 return 404, and a second concurrent simulation returns 409.
 
-Only one simulation executes per app instance. Up to 20 recent records are kept;
-oldest records are evicted. Storage is not durable and resets on restart. Use one
-server worker for consistent run lookup. Solver calls are synchronous and can be
-slow; there is no job queue, cancellation, authentication, rate limiting or
-production timeout manager. This is a localhost research service, not a publicly
-deployable control backend. It never writes user-supplied paths or changes source
-datasets. Report names are fixed allowlisted keys.
+Only one simulation executes per app instance. Local mode keeps 20 recent records
+in memory and permits custom scenarios. With `DATABASE_URL` configured, records
+also persist in Postgres, retaining the latest 200 synthetic runs.
+
+Hosted demos use `GRID_ACCORD_DEMO_MODE=1`: only published inputs are accepted,
+identical computations are cached, and a process-wide limit of 40 run requests
+per minute applies (429 when exceeded). Use one worker. There is no per-user
+ownership, job queue or production control guarantee. This research API never
+operates physical equipment, writes user-supplied paths or changes source data.
+Report names are fixed allowlisted keys. See the [deployment guide](../docs/deployment.md)
+for hosting configuration and limitations.
 
 ## Checks
 
