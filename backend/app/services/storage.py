@@ -12,7 +12,15 @@ class PostgresRunStore:
                 record jsonb NOT NULL)''')
 
     def connect(self):
-        return psycopg.connect(self.dsn, connect_timeout=15, options='-c statement_timeout=10000')
+        # Neon transaction pooling rejects statement_timeout in startup options.
+        # Set it inside the transaction so the pooler can reuse its connection.
+        conn = psycopg.connect(self.dsn, connect_timeout=15)
+        try:
+            conn.execute("SELECT set_config('statement_timeout', '10000', true)")
+        except Exception:
+            conn.close()
+            raise
+        return conn
 
     def put(self, record):
         with self.connect() as conn:

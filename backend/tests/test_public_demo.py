@@ -40,3 +40,16 @@ class PublicDemoTests(unittest.IsolatedAsyncioTestCase):
         r=await self.client.post('/api/v1/runs',json={'policy':'coordinated'})
         self.assertEqual(r.status_code,429)
         self.assertEqual(r.headers['retry-after'],'60')
+
+
+class PooledConnectionTests(unittest.TestCase):
+    def test_timeout_is_transaction_local_not_startup_option(self):
+        from backend.app.services.storage import PostgresRunStore
+        from unittest.mock import MagicMock
+        store=object.__new__(PostgresRunStore)
+        store.dsn='postgresql://test.invalid/example'
+        conn=MagicMock()
+        with patch('backend.app.services.storage.psycopg.connect', return_value=conn) as connect:
+            self.assertIs(store.connect(),conn)
+        connect.assert_called_once_with(store.dsn,connect_timeout=15)
+        conn.execute.assert_called_once_with("SELECT set_config('statement_timeout', '10000', true)")
